@@ -152,9 +152,22 @@
       '.nent.adm .ncap{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.08);color:#D0D0D0}' +
       '.nent.adm .nver{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(62,130,255,0.14);color:#8FB6FF}' +
       '.nent.adm .npin{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#2e2a24;border:1px solid #4a4130;color:#e6b468}' +
-      '.nlist.solo .nent.adm{border:0;background:none;padding:8px 0 0;margin:0}';
+      '.nlist.solo .nent.adm{border:0;background:none;padding:8px 0 0;margin:0}' +
+      '.nent.adm li.nq{position:relative;padding-left:14px;color:#BDBDBD}' +
+      '.nent.adm li.nq::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:3px;border-radius:2px;background:rgba(255,255,255,0.22)}' +
+      '.nent.adm li.nh{font-weight:700;color:#E8E8E8}';
     document.head.appendChild(st);
   })();
+  // 줄 앞 표시 읽기: \ (뒤 띄어쓰기 상관없음) · "> " · "# " (뒤에 띄어쓰기가 있어야 함 — "#1" 같은 글은 그대로)
+  function lineMarks(s) {
+    var f = { dot: false, q: false, b: false, text: s }, m;
+    while ((m = /^\s*(\\\s?|>\s|#\s)/.exec(f.text))) {
+      var c = m[1].charAt(0);
+      if (c === '\\') f.dot = true; else if (c === '>') f.q = true; else f.b = true;
+      f.text = f.text.slice(m[0].length);
+    }
+    return f;
+  }
   function noticeEl(n) {
     var pin = null;
     if (n.pinned) { pin = h('span', { class: 'npin', title: '고정' }); pin.innerHTML = PIN_SVG; }
@@ -165,11 +178,13 @@
       n.ver ? h('span', { class: 'nver', text: 'Beta v' + n.ver }) : null,
       h('span', { class: 'ndate', text: (n.date || '').replace(/-/g, '.') })
     ]);
-    // 한 줄 = 한 줄(점 없음). 줄 앞에 \ 를 쓰면 점(•)이 붙음
+    // 한 줄 = 한 줄(점 없음). 줄 앞 표시(섞어 써도 됨): \ = 점(•) · "> " = 왼쪽 세로줄(인용) · "# " = 굵게
     var ul = h('ul', { style: 'margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 2px !important; font-size: 16px; line-height: 1.5; color: #A0A0A0' },
       (n.lines || []).map(function (s) {
-        var m = /^\s*\\\s?/.exec(s);
-        return m ? h('li', { style: 'list-style: disc; margin-left: 20px', text: s.slice(m[0].length) }) : h('li', { text: s });
+        var f = lineMarks(s), a = { text: f.text }, cls = ((f.q ? 'nq ' : '') + (f.b ? 'nh' : '')).trim();
+        if (cls) a['class'] = cls;
+        if (f.dot) a.style = 'list-style: disc; margin-left: 20px';
+        return h('li', a);
       }));
     var more = h('button', { type: 'button', class: 'nmore', 'data-act': 'openDetail' }); more.innerHTML = '<span>자세히 보기</span>' + MORE_SVG;
     var main = h('div', { style: 'display: flex; flex-direction: column; gap: 10px; min-width: 0' }, [
