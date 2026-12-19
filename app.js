@@ -175,7 +175,7 @@
       pin,
       TABCAP[n.tab] ? h('span', { class: 'ncap', text: TABCAP[n.tab] }) : null,   // 전체(gen)는 캡슐 없음
       h('span', { class: 'ltag ' + (n.kind === 'upd' ? 'upd' : 'ntc'), text: n.kind === 'upd' ? '업데이트' : '공지' }),
-      n.ver ? h('span', { class: 'nver', text: 'Beta v' + n.ver }) : null,
+      n.ver ? h('span', { class: 'nver', text: 'v' + n.ver }) : null,
       h('span', { class: 'ndate', text: (n.date || '').replace(/-/g, '.') })
     ]);
     // 한 줄 = 한 줄(점 없음). 줄 앞 표시(섞어 써도 됨): \ = 점(•) · "> " = 왼쪽 세로줄(인용) · "# " = 굵게
@@ -609,7 +609,7 @@
       var os = row.closest('[data-if="osMac"]') ? 'mac' : 'win';
       var a = $('a.btn', row), v = $('.vlink', row), l = L[os][plugOf(row)];
       if (!a) return;
-      if (l) { a.href = l.url; a.removeAttribute('target'); a.setAttribute('download', ''); if (v && l.ver) v.textContent = 'Beta v' + l.ver; }
+      if (l) { a.href = l.url; a.removeAttribute('target'); a.setAttribute('download', ''); if (v && l.ver) v.textContent = 'v' + l.ver; }
       else { a.href = RELEASES; a.target = '_blank'; a.rel = 'noopener'; }
       // 백신 검사 결과(VirusTotal) — 그 파일의 지문(GitHub이 주는 sha256)으로 바로 연결, 새 버전도 자동
       var vt = $('a.vtlink', row);
@@ -627,7 +627,7 @@
     // ABOUT 소개 장면·라인업 카드의 "Beta v…" 캡슐 (공지 글 안의 버전은 그 글의 버전이라 그대로 둠)
     $$('.shw-tx, article.card').forEach(function (box) {
       var l = L.win[plugOf(box)] || L.mac[plugOf(box)]; if (!l || !l.ver) return;
-      $$('span', box).forEach(function (s) { if (/^Beta v[\d.]+$/.test(s.textContent.trim())) s.textContent = 'Beta v' + l.ver; });
+      $$('span', box).forEach(function (s) { if (/^(Beta )?v[\d.]+$/.test(s.textContent.trim())) s.textContent = 'v' + l.ver; });
     });
   }
   // ---------- macOS 터미널 한 줄 설치 (12-19 사용자: 맥 경고 창 없이) ----------
