@@ -559,12 +559,47 @@
         var f = null;
         d[1].some(function (n) { f = (r.assets || []).filter(function (x) { return x.name === n; })[0]; return f; });
         if (!f) continue;
-        out[key] = { ver: d[0] ? r.tag_name.slice(d[0].length + 2) : '', url: f.browser_download_url };
+        out[key] = { ver: d[0] ? r.tag_name.slice(d[0].length + 2) : '', url: f.browser_download_url, sha: /^sha256:[0-9a-f]{64}$/.test(f.digest || '') ? f.digest.slice(7) : '' };
         break;
       }
     });
     return out;
   }
+  var SHIELD = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+  // ---------- 안심 배지 (12-19 사용자 "안심하고 받게") — 실제 동작과 같은 것만 적음 ----------
+  (function () {
+    var IC = {
+      shield: SHIELD,
+      gh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+      fp: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+      eye: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2.5 12S6 19 12 19a9.7 9.7 0 0 0 5.4-1.6"/></svg>'
+    };
+    var B = [
+      ['shield', '백신 검사 공개', '각 파일을 백신 70여 개로 검사한 결과(VirusTotal)를 누구나 볼 수 있습니다. 다운로드 옆 "백신 검사"를 눌러 확인해 주세요.'],
+      ['gh', '공식 배포처 GitHub', '모든 파일은 STUDIO SOLA의 GitHub에서만 배포합니다. 다른 곳에서 받은 파일은 쓰지 말아 주세요.'],
+      ['fp', '원본 확인 후 설치', '업데이트할 때 받은 파일이 올린 원본과 같은지 확인한 뒤에만 설치합니다. 하나라도 다르면 설치하지 않습니다.'],
+      ['eye', '개인정보 수집 없음', '플러그인은 사용 기록이나 개인정보를 보내지 않습니다. 문제 제보에서 [보내기]를 누를 때만 그 내용이 전달됩니다.']
+    ];
+    var st = document.createElement('style');
+    st.textContent = '.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}' +
+      '.trust .tb{position:relative;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);font-size:13px;font-weight:700;color:#C8C8C8;cursor:help;outline:none}' +
+      '.trust .tb svg{color:#6FA0FF;flex:none}' +
+      '.trust .tb .tt{position:absolute;left:0;bottom:calc(100% + 8px);width:260px;padding:10px 12px;border-radius:10px;background:#1E1E1E;border:1px solid rgba(255,255,255,0.1);box-shadow:0 8px 24px rgba(0,0,0,0.5);font-size:13px;font-weight:500;line-height:1.55;color:#C8C8C8;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:5;pointer-events:none}' +
+      '.trust .tb:hover .tt,.trust .tb:focus .tt{opacity:1;visibility:visible;transform:none}' +
+      'a.vtlink{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#808080;text-decoration:none;padding:6px 4px}' +
+      'a.vtlink:hover{color:#8FB6FF}';
+    document.head.appendChild(st);
+    $$('[data-if="osWin"], [data-if="osMac"]').forEach(function (tab) {
+      var first = $('.dlrow', tab); if (!first) return;
+      var box = h('div', { class: 'trust', role: 'list', 'aria-label': '안심하고 받으세요' });
+      B.forEach(function (b) {
+        var it = h('span', { class: 'tb', role: 'listitem', tabindex: '0' });
+        it.innerHTML = IC[b[0]] + '<span>' + b[1] + '</span><span class="tt" role="tooltip">' + b[2] + '</span>';
+        box.appendChild(it);
+      });
+      first.parentNode.appendChild(box);
+    });
+  })();
   function plugOf(box) { var h = box && $('h3', box); return h ? h.textContent.replace(/\s+/g, '') : ''; }
   function wireDownloads(rels) {
     var L = { win: latest(rels, 'win'), mac: latest(rels, 'mac') };
@@ -575,6 +610,16 @@
       if (!a) return;
       if (l) { a.href = l.url; a.removeAttribute('target'); a.setAttribute('download', ''); if (v && l.ver) v.textContent = 'Beta v' + l.ver; }
       else { a.href = RELEASES; a.target = '_blank'; a.rel = 'noopener'; }
+      // 백신 검사 결과(VirusTotal) — 그 파일의 지문(GitHub이 주는 sha256)으로 바로 연결, 새 버전도 자동
+      var vt = $('a.vtlink', row);
+      if (l && l.sha) {
+        if (!vt) {
+          vt = h('a', { class: 'vtlink', target: '_blank', rel: 'noopener', title: '이 파일을 백신 70여 개로 검사한 결과 보기 (VirusTotal)' });
+          vt.innerHTML = SHIELD + '<span>백신 검사</span>';
+          a.parentNode.insertBefore(vt, v || a);
+        }
+        vt.href = 'https://www.virustotal.com/gui/file/' + l.sha;
+      } else if (vt) vt.parentNode.removeChild(vt);
     });
     // ABOUT 소개 장면·라인업 카드의 "Beta v…" 캡슐 (공지 글 안의 버전은 그 글의 버전이라 그대로 둠)
     $$('.shw-tx, article.card').forEach(function (box) {
