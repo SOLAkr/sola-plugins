@@ -591,8 +591,8 @@
     document.head.appendChild(st);
     $$('[data-if="osWin"], [data-if="osMac"]').forEach(function (tab) {
       var first = $('.dlrow', tab); if (!first) return;
-      // rv = 다른 칸과 같은 아래→위 페이드 인(onScroll이 400ms마다 rv 요소를 살핌), 화면에 들어올 때 올라옴
-      var box = h('div', { class: 'trust rv', style: '--i: 0', role: 'list', 'aria-label': '안심하고 받으세요' });
+      // rv = 다른 칸과 같은 아래→위 페이드 인(onScroll이 400ms마다 rv 요소를 살핌), 다운로드 카드와 동시에(같은 기준 .rv-dl)
+      var box = h('div', { class: 'trust rv', 'data-rv-ref': '.rv-dl', style: '--i: 0', role: 'list', 'aria-label': '안심하고 받으세요' });
       B.forEach(function (b) {
         var it = h('span', { class: 'tb', role: 'listitem', tabindex: '0' });
         it.innerHTML = IC[b[0]] + '<span>' + b[1] + '</span><span class="tt" role="tooltip">' + b[2] + '</span>';
