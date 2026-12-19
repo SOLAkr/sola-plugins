@@ -633,7 +633,9 @@
   // ---------- macOS 터미널 한 줄 설치 (12-19 사용자: 맥 경고 창 없이) ----------
   // 터미널(curl)로 받은 파일은 macOS 경고 표시가 안 붙음 → mac/install.sh 가 Release의 Mac zip을 받아 다운로드 폴더에 풀고 설치하기.command 실행.
   (function () {
-    var hint = $$('[data-if="osMac"] p').filter(function (p) { return /SO Hub는 Windows만/.test(p.textContent); })[0];
+    var hint = $$('[data-if="osMac"] p').filter(function (p) { return /SO Hub는.*Windows만/.test(p.textContent); })[0];
+    // 못 찾아도(문구가 바뀌어도) 상자는 macOS 탭 다운로드 목록 아래에 넣음
+    if (!hint) { var mr = $('[data-if="osMac"] .dlrow'); if (mr) hint = mr.parentNode.lastElementChild; }
     if (!hint) return;
     var BASE = 'curl -fsSL https://solakr.github.io/sola-plugins/mac/install.sh | bash -s -- ';
     var CH = [['all', '전체'], ['SOfit', 'SOfit'], ['SOkey', 'SOkey']], cur = 'all';
