@@ -505,6 +505,9 @@
   }
 
   // ---------- 오른쪽 아래 포트폴리오 버튼 ----------
+  // 12-19 모바일 터치·스크롤 안 됨: .pf 바깥 상자가 숨은 안내 카드 크기만큼(폰에선 화면 아래 절반) 투명하게 덮어 터치를 먹었음
+  //   → 상자 자체는 터치를 통과시키고, 버튼·열린 카드만 받음
+  (function () { var st = document.createElement('style'); st.textContent = '.pf{pointer-events:none}.pf-fab{pointer-events:auto}'; document.head.appendChild(st); })();
   function renderPf() {
     setCls('pfOpen', S.pf ? 'on' : '');
     var card = $('.pf-card'), go = $('.pf-go'), fab = $('.pf-fab');
