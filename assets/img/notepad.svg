@@ -1,0 +1,38 @@
+<svg width="200" height="210" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="nbBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FA6FF"></stop><stop offset="1" stop-color="#2B6EF0"></stop></linearGradient>
+<linearGradient id="nbPage" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#F1F3FB"></stop><stop offset="1" stop-color="#D9DFF0"></stop></linearGradient>
+<linearGradient id="nbLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C0D3"></stop><stop offset="1" stop-color="#97A2B9"></stop></linearGradient>
+<linearGradient id="nbRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6FA"></stop><stop offset="0.5" stop-color="#C3C9D6"></stop><stop offset="1" stop-color="#8790A3"></stop></linearGradient>
+<linearGradient id="nbFold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#C9D1E6"></stop></linearGradient>
+<radialGradient id="nbGloss" cx="0.25" cy="0.15" r="0.7"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<filter id="nbSoft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0B1A40" flood-opacity="0.35"></feDropShadow></filter>
+<filter id="nbTiny" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#2A3550" flood-opacity="0.35"></feDropShadow></filter>
+<clipPath id="nbPageClip"><path d="M58 44 H146 a18 18 0 0 1 18 18 V150 L132 182 H58 a18 18 0 0 1 -18 -18 V62 a18 18 0 0 1 18 -18 Z"></path></clipPath>
+</defs>
+<rect x="50" y="50" width="124" height="138" rx="20" fill="url(#nbBack)" filter="url(#nbSoft)"></rect>
+<g filter="url(#nbSoft)">
+<path d="M58 44 H146 a18 18 0 0 1 18 18 V150 L132 182 H58 a18 18 0 0 1 -18 -18 V62 a18 18 0 0 1 18 -18 Z" fill="url(#nbPage)"></path>
+</g>
+<g clip-path="url(#nbPageClip)">
+<rect x="40" y="44" width="124" height="138" fill="url(#nbGloss)"></rect>
+</g>
+<path d="M58 45.5 H146 a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"></path>
+<path d="M164 150 L132 182 L134 160 a8 8 0 0 1 8 -8 Z" fill="url(#nbFold)" filter="url(#nbTiny)"></path>
+<g filter="url(#nbTiny)">
+<rect x="60" y="82" width="84" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+<rect x="60" y="102" width="84" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+<rect x="60" y="122" width="84" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+<rect x="60" y="142" width="50" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+</g>
+<g fill="#AEB7CB"><ellipse cx="66" cy="58" rx="4.5" ry="3.5"></ellipse><ellipse cx="91" cy="58" rx="4.5" ry="3.5"></ellipse><ellipse cx="116" cy="58" rx="4.5" ry="3.5"></ellipse><ellipse cx="141" cy="58" rx="4.5" ry="3.5"></ellipse></g>
+<g fill="none" stroke-linecap="round" filter="url(#nbTiny)">
+<path id="ring" d="M66 58 C 58 50, 58 30, 72 28 C 84 27, 86 40, 80 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+<path d="M91 58 C 83 50, 83 30, 97 28 C 109 27, 111 40, 105 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+<path d="M116 58 C 108 50, 108 30, 122 28 C 134 27, 136 40, 130 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+<path d="M141 58 C 133 50, 133 30, 147 28 C 159 27, 161 40, 155 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75">
+<path d="M62 47 C 60 39, 63 32, 70 31"></path><path d="M87 47 C 85 39, 88 32, 95 31"></path><path d="M112 47 C 110 39, 113 32, 120 31"></path><path d="M137 47 C 135 39, 138 32, 145 31"></path>
+</g>
+</svg>

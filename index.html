@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDIO SOLA 플러그인</title>
+<meta name="description" content="영상 편집자가 직접 만든 프리미어 프로 플러그인 - SO Hub, SOfit, SOkey">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STUDIO SOLA">
+<meta property="og:title" content="STUDIO SOLA 플러그인">
+<meta property="og:description" content="영상 편집자가 직접 만든 프리미어 프로 플러그인 - SO Hub, SOfit, SOkey">
+<meta property="og:url" content="https://solakr.github.io/sola-plugins/">
+<meta property="og:image" content="https://solakr.github.io/sola-plugins/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2470">
+<link rel="icon" href="assets/img/hub-icon.png">
+<link rel="preload" href="assets/fonts/Pretendard-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pgroot" data-cls="pgLock" style="background: #0A0A0A; color: #EEEEEE; font-family: Pretendard, system-ui, sans-serif">
+
+<div class="topbar">
+<header style="max-width: none; margin: 0; box-sizing: border-box; padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" aria-label="STUDIO SOLA 플러그인 홈" style="display: flex; align-items: center; gap: 10px">
+<img src="assets/img/hub-icon.png" alt="" style="height: 41px; width: 41px; display: block">
+<img src="assets/img/studio-sola.png" alt="STUDIO SOLA" style="height: 15px; width: auto; display: block">
+
+</a>
+<div style="display: flex; align-items: center; gap: 28px">
+<nav class="nav" aria-label="주요 메뉴" style="display: flex; gap: 32px; font-size: 15px; font-weight: 300; font-family: &quot;Freesentation&quot;">
+<a href="#top">MAIN</a>
+<a href="#about">ABOUT</a>
+<a href="#license">LICENSE</a>
+<a href="#download">DOWNLOAD</a>
+<a href="#review">CONTACT</a>
+</nav>
+<span class="nav" aria-hidden="true" style="width: 1px; height: 18px; background: rgba(255,255,255,0.2); flex: none"></span>
+<button type="button" class="updbtn" data-cls="noticeOn" data-act="openLog" aria-current="false" aria-label="공지 및 업데이트 내역 열기" style="font-family: &quot;Freesentation&quot;; font-weight: 700">NOTICE</button>
+</div>
+
+</header>
+</div>
+<div data-if="homeOn"><div class="pgfade" data-cls="homeAnim">
+
+<div style="position: relative; overflow: hidden">
+<div aria-hidden="true" class="hbg" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+<div style="position: absolute; left: 50%; top: 50%; width: 1800px; height: 1800px; transform: translate(-50%, -50%); filter: blur(72px) saturate(1.15); opacity: 0.6">
+<div data-if="s0"><div class="bgin" style="position: absolute; inset: 0"><video class="lv" data-vid="lv" src="assets/video/logo.mp4" muted autoplay playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div></div>
+<div data-if="s2"><div class="bgin" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="assets/img/notepad.svg" alt="" style="width: 40%; height: auto; display: block; opacity: 0.55"></div></div>
+<div data-if="s4"><div class="bgin" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><img src="assets/img/envelope.svg" alt="" style="width: 40%; height: auto; display: block; opacity: 0.55"></div></div>
+<div data-if="s3"><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><video data-vid="loop" src="assets/video/download.mp4" muted autoplay playsinline loop preload="auto" style="width: 62%; height: auto; display: block"></video></div></div>
+<div data-if="s1"><div class="bgin" style="position: absolute; inset: 0">
+<img class="ab" src="assets/img/slide-hub.jpg" alt="" style="animation-delay: -1s">
+<img class="ab" src="assets/img/slide-sofit.jpg" alt="" style="animation-delay: 4s">
+<img class="ab" src="assets/img/slide-sokey.jpg" alt="" style="animation-delay: 9s">
+<img class="ab" src="assets/img/slide-sorts.jpg" alt="" style="animation-delay: 14s">
+</div></div>
+</div>
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse 58% 60% at 50% 46%, transparent 0%, rgba(10,10,10,0.3) 30%, rgba(10,10,10,0.78) 62%, #0A0A0A 86%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 18%; background: linear-gradient(to bottom, #0A0A0A, transparent)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.7) 35%, transparent 100%)"></div>
+</div>
+
+<section id="top" class="hero" style="position: relative; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 24px 120px; min-height: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center">
+
+<div style="position: relative; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 class="h1" style="margin: 0; font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: #FFFFFF"><span>반복 작업의 끝.<br>편의성의 <span style="color: rgb(43, 110, 240)">끝</span></span></h1></div>
+<nav aria-label="바로가기" style="position: relative; display: flex; flex-direction: column; gap: 4px; --hwn: 200; --hwa: 400">
+<a class="hw" data-cls="c0" href="#top" data-h="0" style="letter-spacing: 1px">MAIN</a>
+<a class="hw" data-cls="c1" href="#about" data-h="1" style="letter-spacing: 1px">ABOUT</a>
+<a class="hw" data-cls="c2" href="#license" data-h="2" style="letter-spacing: 1px">LICENSE</a>
+<a class="hw" data-cls="c3" href="#download" data-h="3" style="letter-spacing: 1px">DOWNLOAD</a>
+<a class="hw" data-cls="c4" href="#review" data-h="4" style="letter-spacing: 1px">CONTACT</a>
+</nav>
+</div>
+<div class="hcard" style="position: relative; justify-self: end; width: 100%; max-width: 560px">
+<div style="aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; background: #111111; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 0 32px rgba(0,0,0,0.350), 0 0 90px rgba(0,0,0,0.280), 0 20px 60px rgba(0,0,0,0.300); transition: box-shadow .7s ease">
+<div data-if="s0"><div class="pin" style="background: #0A0606"><video class="lv" data-vid="lv" src="assets/video/logo.mp4" muted autoplay playsinline preload="auto" aria-label="STUDIO SOLA 로고 영상" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div></div>
+<div data-if="s1"><div class="pin" style="position: relative; background: #08080f">
+<img class="ab" src="assets/img/slide-hub.jpg" alt="SO Hub 로고" style="animation-delay: -1s">
+<img class="ab" src="assets/img/slide-sofit.jpg" alt="SOfit 로고" style="animation-delay: 4s">
+<img class="ab" src="assets/img/slide-sokey.jpg" alt="SOkey 로고" style="animation-delay: 9s">
+<img class="ab" src="assets/img/slide-sorts.jpg" alt="SOrts 로고" style="animation-delay: 14s">
+</div></div>
+<div data-if="s2"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center">
+<div class="nb3" role="img" aria-label="라이선스 메모장 아이콘"><div class="nb3-sh"></div><div class="nb3-float">
+<svg class="nb3-pop" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="nbBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FA6FF"></stop><stop offset="1" stop-color="#2B6EF0"></stop></linearGradient>
+<linearGradient id="nbPage" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#F1F3FB"></stop><stop offset="1" stop-color="#D9DFF0"></stop></linearGradient>
+<linearGradient id="nbLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C0D3"></stop><stop offset="1" stop-color="#97A2B9"></stop></linearGradient>
+<linearGradient id="nbRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6FA"></stop><stop offset="0.5" stop-color="#C3C9D6"></stop><stop offset="1" stop-color="#8790A3"></stop></linearGradient>
+<linearGradient id="nbFold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#C9D1E6"></stop></linearGradient>
+<radialGradient id="nbGloss" cx="0.25" cy="0.15" r="0.7"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<filter id="nbSoft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0B1A40" flood-opacity="0.35"></feDropShadow></filter>
+<filter id="nbTiny" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#2A3550" flood-opacity="0.35"></feDropShadow></filter>
+<clipPath id="nbPageClip"><path d="M58 44 H146 a18 18 0 0 1 18 18 V150 L132 182 H58 a18 18 0 0 1 -18 -18 V62 a18 18 0 0 1 18 -18 Z"></path></clipPath>
+</defs>
+<rect x="50" y="50" width="124" height="138" rx="20" fill="url(#nbBack)" filter="url(#nbSoft)"></rect>
+<g filter="url(#nbSoft)">
+<path d="M58 44 H146 a18 18 0 0 1 18 18 V150 L132 182 H58 a18 18 0 0 1 -18 -18 V62 a18 18 0 0 1 18 -18 Z" fill="url(#nbPage)"></path>
+</g>
+<g clip-path="url(#nbPageClip)">
+<rect x="40" y="44" width="124" height="138" fill="url(#nbGloss)"></rect>
+</g>
+<path d="M58 45.5 H146 a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"></path>
+<path d="M164 150 L132 182 L134 160 a8 8 0 0 1 8 -8 Z" fill="url(#nbFold)" filter="url(#nbTiny)"></path>
+<g filter="url(#nbTiny)">
+<rect x="60" y="82" width="84" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+<rect x="60" y="102" width="84" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+<rect x="60" y="122" width="84" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+<rect x="60" y="142" width="50" height="9" rx="4.5" fill="url(#nbLine)"></rect>
+</g>
+<g fill="#AEB7CB"><ellipse cx="66" cy="58" rx="4.5" ry="3.5"></ellipse><ellipse cx="91" cy="58" rx="4.5" ry="3.5"></ellipse><ellipse cx="116" cy="58" rx="4.5" ry="3.5"></ellipse><ellipse cx="141" cy="58" rx="4.5" ry="3.5"></ellipse></g>
+<g fill="none" stroke-linecap="round" filter="url(#nbTiny)">
+<path id="ring" d="M66 58 C 58 50, 58 30, 72 28 C 84 27, 86 40, 80 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+<path d="M91 58 C 83 50, 83 30, 97 28 C 109 27, 111 40, 105 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+<path d="M116 58 C 108 50, 108 30, 122 28 C 134 27, 136 40, 130 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+<path d="M141 58 C 133 50, 133 30, 147 28 C 159 27, 161 40, 155 46" stroke="url(#nbRing)" stroke-width="7.5"></path>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75">
+<path d="M62 47 C 60 39, 63 32, 70 31"></path><path d="M87 47 C 85 39, 88 32, 95 31"></path><path d="M112 47 C 110 39, 113 32, 120 31"></path><path d="M137 47 C 135 39, 138 32, 145 31"></path>
+</g>
+</svg>
+</div></div>
+</div></div>
+<div data-if="s3"><div style="width: 100%; height: 100%; background: #0A0A0A"><video data-vid="loop" src="assets/video/download.mp4" muted autoplay playsinline loop preload="auto" aria-label="다운로드 화면 미리보기 영상" style="width: 100%; height: 100%; object-fit: contain; display: block"></video></div></div>
+<div data-if="s4"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center">
+<div class="nb3 nb3-env" role="img" aria-label="문의 편지 봉투 아이콘"><div class="nb3-sh"></div><div class="nb3-float">
+<svg class="nb3-pop" viewBox="0 8 200 180" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="evBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FA6FF"></stop><stop offset="1" stop-color="#2B6EF0"></stop></linearGradient>
+<linearGradient id="evPage" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#F1F3FB"></stop><stop offset="1" stop-color="#D9DFF0"></stop></linearGradient>
+<linearGradient id="evFlap" x1="0.3" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E9ECF7"></stop></linearGradient>
+<linearGradient id="evLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C0D3"></stop><stop offset="1" stop-color="#97A2B9"></stop></linearGradient>
+<radialGradient id="evGloss" cx="0.25" cy="0.15" r="0.7"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<filter id="evSoft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0B1A40" flood-opacity="0.35"></feDropShadow></filter>
+<filter id="evTiny" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#2A3550" flood-opacity="0.35"></feDropShadow></filter>
+<filter id="evBlur" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="3.5"></feGaussianBlur></filter>
+<clipPath id="evClip"><rect x="22" y="48" width="152" height="108" rx="20"></rect></clipPath>
+</defs>
+<g transform="rotate(-3 100 108)">
+<rect x="32" y="56" width="152" height="108" rx="20" fill="url(#evBack)" filter="url(#evSoft)"></rect>
+<rect x="22" y="48" width="152" height="108" rx="20" fill="url(#evPage)" filter="url(#evSoft)"></rect>
+<g clip-path="url(#evClip)">
+<path d="M18 44 H178 L112 104 Q98 116 84 104 Z" fill="#2A3550" opacity="0.14" filter="url(#evBlur)" transform="translate(0 4)"></path>
+<path d="M22 48 H174 L112 102 Q98 113 84 102 Z" fill="url(#evFlap)"></path>
+<rect x="22" y="48" width="152" height="108" fill="url(#evGloss)"></rect>
+<g fill="none" stroke="url(#evLine)" stroke-linecap="round" stroke-linejoin="round" filter="url(#evTiny)">
+<path d="M18 158 L80 106" stroke-width="8"></path><path d="M178 158 L116 106" stroke-width="8"></path>
+<path d="M20 46 L84 102 Q98 114 112 102 L176 46" stroke-width="8.5"></path>
+</g>
+</g>
+<path d="M40 49.5 H156 a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"></path>
+</g>
+</svg>
+</div></div>
+</div></div>
+</div>
+</div>
+</section>
+</div>
+
+<section id="about" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #3E82FF">ABOUT</p>
+<h2 style="margin: 0; font-size: 40px; font-weight: 900; color: #FFFFFF">STUDIO SOLA Plugin</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #A0A0A0">5년 차 영상 편집자가 직접 만든 작업 편의성을 위한 필수 기능</p>
+</div>
+<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div style="padding: 24px 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #808080">지원 프로그램</span><span style="font-size: 17px; font-weight: 700">Adobe Premiere</span></div>
+<div style="padding: 24px 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #808080">지원 버전</span><span style="font-size: 17px; font-weight: 700">22.0 ~ 26.x</span></div>
+<div style="padding: 24px 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #808080">운영체제</span><span style="font-size: 17px; font-weight: 700">Windows · macOS</span></div>
+</div>
+<div class="shw" data-shw="hub" data-out="1.45" style="--sb: 1.15s; --sz: 1.8s; --sd: 0.38s; --sg: 0.1s; --st: 0.8s; --sh: 3.6">
+<div class="shw-st">
+<div class="shw-bg"><img src="assets/img/shot-hub.webp" alt="SO Hub 실행 화면" decoding="async" loading="eager"></div>
+<div class="shw-tx">
+<img class="shw-logo" src="assets/img/logo-hub.png" alt="SO Hub 로고">
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 900; color: #FFFFFF; letter-spacing: -0.01em">SO <span style="font-weight: 700">Hub</span></h3><p style="margin: 0; font-size: 20px; font-weight: 700; color: #3E82FF">모든 플러그인 관리를 하나로.</p></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B5B5B5; width: 451px">STUDIO SOLA의 모든 플러그인을<br>허브에서 설치 및 업데이트합니다.<br>가장 빠르게 최신 소식을 접할 수 있습니다.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 6px 12px; border-radius: 999px; background: rgba(62,130,255,0.16); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 13px; font-weight: 700; color: #D0D0D0">Windows</span></div>
+</div>
+</div>
+</div>
+<div class="shw rev" data-shw="sofit" data-in="0.05" data-out="1.45" style="--sb: 1.15s; --sz: 1.8s; --sd: 0.38s; --sg: 0.1s; --st: 0.8s; --sh: 3.6">
+<div class="shw-st">
+<div class="shw-bg"><img src="assets/img/shot-sofit.webp" alt="프리미어 프로 안의 SOfit 패널 화면" decoding="async" loading="eager"></div>
+<div class="shw-tx">
+<img class="shw-logo wide" src="assets/img/logo-sofit.png" alt="SOfit 로고">
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 900; color: #FFFFFF; letter-spacing: -0.01em">SO<span style="font-weight: 700">fit</span></h3><p style="margin: 0; font-size: 20px; font-weight: 700; color: #3E82FF">사운드 밸런스를 원클릭으로.</p></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B5B5B5">말소리, 효과음, 배경음 볼륨을<br>하나하나 맞출 필요 없이<br>버튼 한 번으로 밸런스를 잡아 줍니다.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 13px; font-weight: 700; color: #D0D0D0">Windows · macOS</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(62,130,255,0.16); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span></div>
+</div>
+</div>
+</div>
+<div class="shw panel" data-shw="sokey" data-in="0.05" style="--sb: 1.15s; --sz: 1.8s; --sd: 0.38s; --sg: 0.1s; --st: 0.8s; --sh: 3.6">
+<div class="shw-st">
+<div class="shw-bg"><img src="assets/img/shot-sokey.webp" alt="프리미어 프로 안의 SOkey 패널 화면" decoding="async" loading="eager"></div>
+<div class="shw-tx">
+<img class="shw-logo" src="assets/img/logo-sokey.png" alt="SOkey 로고">
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 900; color: #FFFFFF; letter-spacing: -0.01em">SO<span style="font-weight: 700">key</span></h3><p style="margin: 0; font-size: 20px; font-weight: 700; color: #3E82FF">반복 작업을 단축키로.</p></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B5B5B5">효과음, 효과 및 프리셋을 단축키로 설정해서<br>타임라인에 빠르게 적용시켜 줍니다.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 6px 12px; border-radius: 999px; background: rgba(62,130,255,0.16); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 13px; font-weight: 700; color: #D0D0D0">Windows · macOS</span></div>
+</div>
+</div>
+</div>
+<div class="shw-tail" aria-hidden="true"></div>
+<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<article class="card rv rv-lead" style="--i: 0; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><img src="assets/img/hub-icon.png" alt="SO Hub" style="width: 56px; height: 56px; display: block"><div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px"><span style="padding: 4px 10px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span style="padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); font-size: 13px; font-weight: 700; color: #BDBDBD">Windows</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 28px; font-weight: 900; color: #FFFFFF">SO <span style="font-weight: 700">Hub</span></h3><p style="margin: 0; font-size: 15px; font-weight: 700; color: #3E82FF">모든 플러그인 관리를 하나로.</p></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">STUDIO SOLA의 모든 플러그인을 허브에서<br>설치 및 업데이트 합니다.<br></p>
+</article>
+<article class="card rv" style="--i: 1; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="width: 56px; height: 56px; border-radius: 14px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><img src="assets/img/mark-sofit.png" alt="SOfit 로고" style="width: 72%; height: 72%; object-fit: contain; display: block"></div><div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px"><span style="padding: 4px 10px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span style="padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); font-size: 13px; font-weight: 700; color: #BDBDBD">Windows · macOS</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 28px; font-weight: 900; color: #FFFFFF">SO<span style="font-weight: 700">fit</span></h3><p style="margin: 0; font-size: 15px; font-weight: 700; color: #3E82FF">사운드 밸런스를 원클릭으로.</p></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">말소리, 효과음, 배경음 볼륨을 하나하나 맞출 필요 없이 버튼 한 번으로 밸런스를 잡아 줍니다.</p>
+</article>
+<article class="card rv" style="--i: 2; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="width: 56px; height: 56px; border-radius: 14px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><img src="assets/img/mark-sokey.png" alt="SOkey 로고" style="width: 72%; height: 72%; object-fit: contain; display: block"></div><div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px"><span style="padding: 4px 10px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span style="padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); font-size: 13px; font-weight: 700; color: #BDBDBD">Windows · macOS</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 28px; font-weight: 900; color: #FFFFFF">SO<span style="font-weight: 700">key</span></h3><p style="margin: 0; font-size: 15px; font-weight: 700; color: #3E82FF">반복 작업을 단축키로.</p></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">효과음, 효과 및 프리셋을 단축키로 설정해서<br>타임라인에 빠르게 적용시켜 줍니다.</p>
+</article>
+</div>
+<div data-if="showSoon">
+<article class="rv" data-rv-ref=".rv-lead" style="--i: 3; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; padding: 24px 32px; border-radius: 20px; border: 1px dashed rgba(255,255,255,0.16); text-align: center">
+
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #DDDDDD">다음 플러그인 준비 중<span class="wdots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></h3>
+
+</article>
+</div>
+</section>
+
+<section id="license" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 200px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="--i: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #3E82FF">LICENSE</p>
+<h2 style="margin: 0; font-size: 40px; font-weight: 900; color: #FFFFFF">라이선스</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #A0A0A0">플러그인을 사용할 수 있는 범위</p>
+</div>
+<div class="g3" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div class="rv lic ok" style="--i: 0; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">사용 범위</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">비상업용 · 상업용 작업에 모두 사용 가능하며<br>영상 작업물의 모든 권리는 사용자에게 있습니다.</p></div>
+<div class="rv lic no" style="--i: 1; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">제한 사항</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">플러그인 파일을 수정 및 재배포할 수 없습니다.<br>다운로드는 해당 공식 페이지를 이용해 주세요.</p></div>
+
+</div>
+</section>
+
+<section id="download" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 200px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<div class="rv rv-dl" style="--i: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #3E82FF">DOWNLOAD</p>
+<h2 style="margin: 0; font-size: 40px; font-weight: 900; color: #FFFFFF">다운로드</h2>
+<p style="margin: 0; font-size: 17px; color: #A0A0A0">필요한 플러그인만 골라서 다운로드</p>
+</div>
+<div class="rv" data-rv-ref=".rv-dl" role="tablist" aria-label="운영체제 선택" style="--i: 0; display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 14px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<button type="button" role="tab" class="ost" data-cls="osWinOn" aria-selected="true" data-sel="win" data-act="pickWin">Windows</button>
+<button type="button" role="tab" class="ost" data-cls="osMacOn" aria-selected="false" data-sel="mac" data-act="pickMac">macOS</button>
+</div>
+<div data-if="osWin"><div class="pin" style="height: auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="rv card dlrow" data-rv-ref=".rv-dl" style="--i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; padding: 24px 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<img src="assets/img/hub-icon.png" alt="SO Hub" style="width: 52px; height: 52px; flex: none; display: block">
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF">SO <span style="font-weight: 700">Hub</span></h3><span style="padding: 3px 9px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 12px; font-weight: 700; color: #8FB6FF">추천</span></div><span style="font-size: 15px; color: #A0A0A0">모든 플러그인 관리를 하나로.</span></div>
+<button type="button" class="vlink" data-act="logHub" title="업데이트 내역 보기">Beta v1.0.0</button>
+<a class="btn btn-p" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #2B6EF0; color: #FFFFFF; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span>다운로드</span></a>
+</div>
+<div class="rv card dlrow" data-rv-ref=".rv-dl" style="--i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; padding: 24px 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><img src="assets/img/mark-sofit.png" alt="SOfit 로고" style="width: 72%; height: 72%; object-fit: contain; display: block"></div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF">SO<span style="font-weight: 700">fit</span></h3><span style="font-size: 15px; color: #A0A0A0">사운드 밸런스를 원클릭으로.</span></div>
+<button type="button" class="vlink" data-act="logFit" title="업데이트 내역 보기">Beta v1.0.0</button>
+<a class="btn btn-p" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #2B6EF0; color: #FFFFFF; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span>다운로드</span></a>
+</div>
+<div class="rv card dlrow" data-rv-ref=".rv-dl" style="--i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; padding: 24px 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><img src="assets/img/mark-sokey.png" alt="SOkey 로고" style="width: 72%; height: 72%; object-fit: contain; display: block"></div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF">SO<span style="font-weight: 700">key</span></h3><span style="font-size: 15px; color: #A0A0A0">반복 작업을 단축키로.</span></div>
+<button type="button" class="vlink" data-act="logKey" title="업데이트 내역 보기">Beta v1.0.0</button>
+<a class="btn btn-p" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #2B6EF0; color: #FFFFFF; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span>다운로드</span></a>
+</div>
+</div>
+<h3 class="rv rv-ins" data-rv-at="0.95" style="--i: 0; margin: 24px 0 0; font-size: 24px; font-weight: 900; color: #FFFFFF">설치 방법</h3>
+<ol class="g3" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<li class="rv" data-rv-ref=".rv-ins" style="--i: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><span style="font-size: 32px; font-weight: 900; color: #3E82FF">01</span><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">SO Hub 설치</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">SO Hub 설치 파일을 받아 실행합니다.</p></li>
+<li class="rv" data-rv-ref=".rv-ins" style="--i: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><span style="font-size: 32px; font-weight: 900; color: #3E82FF">02</span><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">플러그인 설치</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">허브에서 원하는 플러그인의 설치 버튼을 누릅니다.</p></li>
+<li class="rv" data-rv-ref=".rv-ins" style="--i: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><span style="font-size: 32px; font-weight: 900; color: #3E82FF">03</span><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">프리미어 프로 실행</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">프리미어를 실행해 설명서에 따라 설정합니다.</p></li>
+</ol>
+</div></div>
+<div data-if="osMac"><div class="pin" style="height: auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="rv card dlrow" data-rv-ref=".rv-dl" style="--i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; padding: 24px 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><img src="assets/img/folder.png" alt="통합 폴더 아이콘" style="width: 86%; height: 86%; object-fit: contain; display: block"></div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF">통합 폴더</h3><span style="padding: 3px 9px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 12px; font-weight: 700; color: #8FB6FF">추천</span></div><span style="font-size: 15px; color: #A0A0A0">STUDIO SOLA의 모든 플러그인을 한 폴더로 다운받습니다.</span></div>
+<span style="font-size: 14px; color: #808080">플러그인 2개</span>
+<a class="btn btn-p" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #2B6EF0; color: #FFFFFF; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span>다운로드</span></a>
+</div>
+<div class="rv card dlrow" data-rv-ref=".rv-dl" style="--i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; padding: 24px 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><img src="assets/img/mark-sofit.png" alt="SOfit 로고" style="width: 72%; height: 72%; object-fit: contain; display: block"></div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF">SO<span style="font-weight: 700">fit</span></h3><span style="font-size: 15px; color: #A0A0A0">사운드 밸런스를 원클릭으로.</span></div>
+<button type="button" class="vlink" data-act="logFit" title="업데이트 내역 보기">Beta v1.0.0</button>
+<a class="btn btn-p" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #2B6EF0; color: #FFFFFF; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span>다운로드</span></a>
+</div>
+<div class="rv card dlrow" data-rv-ref=".rv-dl" style="--i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; padding: 24px 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><img src="assets/img/mark-sokey.png" alt="SOkey 로고" style="width: 72%; height: 72%; object-fit: contain; display: block"></div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF">SO<span style="font-weight: 700">key</span></h3><span style="font-size: 15px; color: #A0A0A0">반복 작업을 단축키로.</span></div>
+<button type="button" class="vlink" data-act="logKey" title="업데이트 내역 보기">Beta v1.0.0</button>
+<a class="btn btn-p" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #2B6EF0; color: #FFFFFF; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span>다운로드</span></a>
+</div>
+<p style="margin: 0; padding: 0 4px; font-size: 14px; color: #808080">베타 버전의 SO Hub는 Windows만 지원합니다.<br>macOS에서는 통합 폴더로 모든 플러그인을 한 번에 받거나, 필요한 플러그인만 따로 받아 주세요.</p>
+</div>
+<h3 class="rv rv-ins" data-rv-at="0.95" style="--i: 0; margin: 24px 0 0; font-size: 24px; font-weight: 900; color: #FFFFFF">설치 방법</h3>
+<ol class="g3" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<li class="rv" data-rv-ref=".rv-ins" style="--i: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><span style="font-size: 32px; font-weight: 900; color: #3E82FF">01</span><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">다운로드</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">통합 폴더 또는 원하는 플러그인의 zip 파일을 받습니다.</p></li>
+<li class="rv" data-rv-ref=".rv-ins" style="--i: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><span style="font-size: 32px; font-weight: 900; color: #3E82FF">02</span><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">압축 풀기</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">받은 zip 파일의 압축을 풉니다.</p></li>
+<li class="rv" data-rv-ref=".rv-ins" style="--i: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><span style="font-size: 32px; font-weight: 900; color: #3E82FF">03</span><h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">설치하고 실행</h3><p style="margin: 0; font-size: 15px; line-height: 1.3; color: #A0A0A0">파일 내 설명서를 따라 설치한 뒤 프리미어를 실행해 설정합니다.</p></li>
+</ol>
+</div></div>
+
+</section>
+
+<section id="review" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 200px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<div class="rv rv-rvw" style="--i: 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #3E82FF">CONTACT</p>
+<h2 style="margin: 0; font-size: 40px; font-weight: 900; color: #FFFFFF">후기 및 문의</h2>
+<p style="margin: 0; font-size: 17px; color: #A0A0A0">STUDIO SOLA 플러그인 사용자들의 이야기</p>
+</div>
+<div data-if="rvHasAny"><button type="button" class="btn btn-g rvw-write" data-act="openRev" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg><span>후기 남기기</span></button></div>
+</div>
+<div data-if="rvEmpty"><button type="button" class="rvw-empty rv" data-rv-ref=".rv-rvw" style="--i: 0" data-act="openRev" aria-haspopup="dialog"><span class="rvw-empty-ic" aria-hidden="true"><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></span><span class="rvw-empty-t">아직 등록된 후기가 없습니다.</span><span class="rvw-empty-s">첫 후기를 남겨 주세요. 남겨 주신 후기는 확인 후 이곳에 소개됩니다.</span><span class="rvw-empty-go">후기 남기기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></div>
+<div data-if="rvFew"><div class="rvw-grid"><article class="rc fit rv" data-rv-ref=".rv-rvw" style="--i: 0"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">게임 영상 편집할 때마다 볼륨 맞추느라 시간이 다 갔는데, 버튼 한 번으로 끝나서 작업 시간이 확 줄었습니다.</p><div class="rc-by"><span class="rc-nick">편집**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc key rv" data-rv-ref=".rv-rvw" style="--i: 0"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">자주 쓰는 효과음을 단축키에 걸어 두니 타임라인에서 손이 거의 멈추지 않습니다.</p><div class="rc-by"><span class="rc-nick">솔라**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc fit rv" data-rv-ref=".rv-rvw" style="--i: 0"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">말소리와 배경음 밸런스가 자연스럽게 잡혀서 따로 손볼 곳이 거의 없었습니다.</p><div class="rc-by"><span class="rc-nick">유튜**</span><span class="rc-date">2026.12.21</span></div></article></div></div>
+<div data-if="rvMany"><div class="rv" data-rv-ref=".rv-rvw" style="--i: 0; display: flex; flex-direction: column; gap: 24px">
+<div role="tablist" aria-label="플러그인별 후기" style="display: inline-flex; flex-wrap: wrap; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 14px; background: #111111; border: 1px solid rgba(255,255,255,0.08)"><button type="button" role="tab" class="ost" data-cls="rvAllOn" aria-selected="false" data-chk="rvAllSel" data-act="rvAll">전체</button><button type="button" role="tab" class="ost" data-cls="rvFitOn" aria-selected="false" data-chk="rvFitSel" data-act="rvFit">SOfit</button><button type="button" role="tab" class="ost" data-cls="rvKeyOn" aria-selected="false" data-chk="rvKeySel" data-act="rvKey">SOkey</button></div>
+<div class="rvw-marq" data-cls="rvFiltCls" aria-label="사용 후기 목록"><div class="rvw-row a"><div class="rvw-track"><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">게임 영상 편집할 때마다 볼륨 맞추느라 시간이 다 갔는데, 버튼 한 번으로 끝나서 작업 시간이 확 줄었습니다.</p><div class="rc-by"><span class="rc-nick">편집**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">자주 쓰는 효과음을 단축키에 걸어 두니 타임라인에서 손이 거의 멈추지 않습니다.</p><div class="rc-by"><span class="rc-nick">솔라**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">말소리와 배경음 밸런스가 자연스럽게 잡혀서 따로 손볼 곳이 거의 없었습니다.</p><div class="rc-by"><span class="rc-nick">유튜**</span><span class="rc-date">2026.12.21</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">효과음뿐 아니라 프리셋과 전환까지 단축키로 넣을 수 있는 점이 제일 좋습니다.</p><div class="rc-by"><span class="rc-nick">컷편**</span><span class="rc-date">2026.12.22</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">플랫폼별 기준이 있어서 쇼츠와 롱폼 모두 편하게 씁니다.</p><div class="rc-by"><span class="rc-nick">하루**</span><span class="rc-date">2026.12.23</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">교차 디졸브 길이까지 정해 둘 수 있어서 반복 작업이 정말 줄었습니다.</p><div class="rc-by"><span class="rc-nick">모션**</span><span class="rc-date">2026.12.24</span></div></article><div class="rvw-dup" aria-hidden="true"><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">게임 영상 편집할 때마다 볼륨 맞추느라 시간이 다 갔는데, 버튼 한 번으로 끝나서 작업 시간이 확 줄었습니다.</p><div class="rc-by"><span class="rc-nick">편집**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">자주 쓰는 효과음을 단축키에 걸어 두니 타임라인에서 손이 거의 멈추지 않습니다.</p><div class="rc-by"><span class="rc-nick">솔라**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">말소리와 배경음 밸런스가 자연스럽게 잡혀서 따로 손볼 곳이 거의 없었습니다.</p><div class="rc-by"><span class="rc-nick">유튜**</span><span class="rc-date">2026.12.21</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">효과음뿐 아니라 프리셋과 전환까지 단축키로 넣을 수 있는 점이 제일 좋습니다.</p><div class="rc-by"><span class="rc-nick">컷편**</span><span class="rc-date">2026.12.22</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">플랫폼별 기준이 있어서 쇼츠와 롱폼 모두 편하게 씁니다.</p><div class="rc-by"><span class="rc-nick">하루**</span><span class="rc-date">2026.12.23</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">교차 디졸브 길이까지 정해 둘 수 있어서 반복 작업이 정말 줄었습니다.</p><div class="rc-by"><span class="rc-nick">모션**</span><span class="rc-date">2026.12.24</span></div></article></div></div></div><div class="rvw-row b"><div class="rvw-track"><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">효과음뿐 아니라 프리셋과 전환까지 단축키로 넣을 수 있는 점이 제일 좋습니다.</p><div class="rc-by"><span class="rc-nick">컷편**</span><span class="rc-date">2026.12.22</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">게임 영상 편집할 때마다 볼륨 맞추느라 시간이 다 갔는데, 버튼 한 번으로 끝나서 작업 시간이 확 줄었습니다.</p><div class="rc-by"><span class="rc-nick">편집**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">교차 디졸브 길이까지 정해 둘 수 있어서 반복 작업이 정말 줄었습니다.</p><div class="rc-by"><span class="rc-nick">모션**</span><span class="rc-date">2026.12.24</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">말소리와 배경음 밸런스가 자연스럽게 잡혀서 따로 손볼 곳이 거의 없었습니다.</p><div class="rc-by"><span class="rc-nick">유튜**</span><span class="rc-date">2026.12.21</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">자주 쓰는 효과음을 단축키에 걸어 두니 타임라인에서 손이 거의 멈추지 않습니다.</p><div class="rc-by"><span class="rc-nick">솔라**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">플랫폼별 기준이 있어서 쇼츠와 롱폼 모두 편하게 씁니다.</p><div class="rc-by"><span class="rc-nick">하루**</span><span class="rc-date">2026.12.23</span></div></article><div class="rvw-dup" aria-hidden="true"><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">효과음뿐 아니라 프리셋과 전환까지 단축키로 넣을 수 있는 점이 제일 좋습니다.</p><div class="rc-by"><span class="rc-nick">컷편**</span><span class="rc-date">2026.12.22</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">게임 영상 편집할 때마다 볼륨 맞추느라 시간이 다 갔는데, 버튼 한 번으로 끝나서 작업 시간이 확 줄었습니다.</p><div class="rc-by"><span class="rc-nick">편집**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">교차 디졸브 길이까지 정해 둘 수 있어서 반복 작업이 정말 줄었습니다.</p><div class="rc-by"><span class="rc-nick">모션**</span><span class="rc-date">2026.12.24</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">말소리와 배경음 밸런스가 자연스럽게 잡혀서 따로 손볼 곳이 거의 없었습니다.</p><div class="rc-by"><span class="rc-nick">유튜**</span><span class="rc-date">2026.12.21</span></div></article><article class="rc key"><div class="rc-top"><span class="rc-chip key">SOkey</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">자주 쓰는 효과음을 단축키에 걸어 두니 타임라인에서 손이 거의 멈추지 않습니다.</p><div class="rc-by"><span class="rc-nick">솔라**</span><span class="rc-date">2026.12.20</span></div></article><article class="rc fit"><div class="rc-top"><span class="rc-chip fit">SOfit</span><svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg></div><p class="rc-txt">플랫폼별 기준이 있어서 쇼츠와 롱폼 모두 편하게 씁니다.</p><div class="rc-by"><span class="rc-nick">하루**</span><span class="rc-date">2026.12.23</span></div></article></div></div></div></div>
+</div></div>
+</section>
+<section id="contact" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 120px 24px 0">
+<div class="rv" data-rv-at="0.98" style="--i: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding: 48px; border-radius: 24px; background: #111111; border: 1px solid rgba(143,182,255,0.2)">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 560px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 900; color: #FFFFFF">소중한 의견을 남겨 주세요.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.3; color: #A0A0A0">버그 제보, 기능 제안 등 의견을 자유롭게 남겨 주세요.<br>남겨 주신 내용은 모두 직접 확인하고, 반영된 내용은 업데이트 공지로 알려 드립니다.<br></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="btn btn-p" data-act="openInq" aria-haspopup="dialog" style="appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 12px; background: #2B6EF0; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700">문의 남기기</button>
+</div>
+</div>
+</section>
+
+</div></div>
+<div data-if="logOpen">
+<main class="pgfade pgin" aria-label="공지사항" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 48px 24px 0; min-height: 72vh; display: flex; flex-direction: column; gap: 48px">
+<div data-if="listOn"><div style="display: flex; flex-direction: column; gap: 48px">
+<button type="button" class="nback" data-act="closeLog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span>플러그인 홈으로</span></button>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #3E82FF">NOTICE</p>
+<h1 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 900; color: #FFFFFF">공지사항</h1>
+<p style="margin: 0; font-size: 17px; color: #A0A0A0">새 버전 소식과 안내를 한곳에서 확인하세요.</p>
+</div>
+<div role="tablist" aria-label="플러그인 선택" style="display: inline-flex; flex-wrap: wrap; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 14px; background: #111111; border: 1px solid rgba(255,255,255,0.08)">
+<button type="button" role="tab" class="ost" data-cls="tabAllOn" data-act="tabAll">전체</button>
+<button type="button" role="tab" class="ost" data-cls="tabHubOn" data-act="tabHub">SO Hub</button>
+<button type="button" role="tab" class="ost" data-cls="tabFitOn" data-act="tabFit">SOfit</button>
+<button type="button" role="tab" class="ost" data-cls="tabKeyOn" data-act="tabKey">SOkey</button>
+</div>
+</div></div>
+<div data-if="isDetail"><button type="button" class="nback" data-act="closeDetail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span>공지사항 목록</span></button></div>
+<div class="nlist" data-cls="soloCls" style="display: flex; flex-direction: column; border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div data-if="nGen"><div class="pin" style="height: auto; display: flex; flex-direction: column">
+<article class="nent">
+<div class="nmeta"><span class="ltag ntc">공지</span><span style="font-size: 13px; color: #808080">2026.12.18</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span style="font-size: 14px; font-weight: 700; color: #8FB6FF">STUDIO SOLA</span><h3 style="margin: 0; font-size: 24px; font-weight: 900; color: #FFFFFF">공지사항 페이지를 열었습니다</h3><div class="nclip"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; color: #A0A0A0"><li>플러그인 업데이트 소식과 각종 안내를 이 페이지에서 한 번에 확인할 수 있습니다.</li><li>상단 탭으로 SO Hub, SOfit, SOkey 공지를 따로 모아 볼 수 있습니다.</li><li>내용이 긴 공지는 목록에서 일부만 보이며, 자세히 보기를 누르면 전체 내용을 읽을 수 있습니다.</li><li>다운로드 섹션의 버전 번호를 누르면 해당 플러그인의 공지로 바로 이동합니다.</li><li>버그 제보나 기능 제안은 페이지 아래의 문의 남기기로 보내 주세요.</li><li>이 글은 공지 화면 확인용으로 작성된 예시이며, 정식 공개 전에 삭제될 예정입니다.</li></ul></div><button type="button" class="nmore" data-act="openDetail"><span>자세히 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+</article>
+</div></div>
+<div data-if="nHub"><div class="pin" style="height: auto; display: flex; flex-direction: column">
+<article class="nent">
+<div class="nmeta"><span style="padding: 4px 10px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span class="ltag ntc">공지</span><span style="font-size: 13px; color: #808080">[날짜]</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span style="font-size: 14px; font-weight: 700; color: #8FB6FF">SO Hub</span><h3 style="margin: 0; font-size: 24px; font-weight: 900; color: #FFFFFF">첫 베타 공개</h3><div class="nclip"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; color: #A0A0A0"><li>SO Hub 첫 공개</li><li>Windows 지원 (macOS는 추후 지원 예정)</li><li>STUDIO SOLA 플러그인 설치·업데이트를 한 곳에서 관리</li></ul></div><button type="button" class="nmore" data-act="openDetail"><span>자세히 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+</article>
+</div></div>
+<div data-if="nFit"><div class="pin" style="height: auto; display: flex; flex-direction: column">
+<article class="nent">
+<div class="nmeta"><span style="padding: 4px 10px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span class="ltag ntc">공지</span><span style="font-size: 13px; color: #808080">[날짜]</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span style="font-size: 14px; font-weight: 700; color: #8FB6FF">SOfit</span><h3 style="margin: 0; font-size: 24px; font-weight: 900; color: #FFFFFF">첫 베타 공개</h3><div class="nclip"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; color: #A0A0A0"><li>원클릭 사운드 밸런스 기능</li><li>Windows · macOS 지원</li></ul></div><button type="button" class="nmore" data-act="openDetail"><span>자세히 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+</article>
+</div></div>
+<div data-if="nKey"><div class="pin" style="height: auto; display: flex; flex-direction: column">
+<article class="nent">
+<div class="nmeta"><span style="padding: 4px 10px; border-radius: 999px; background: rgba(62,130,255,0.14); font-size: 13px; font-weight: 700; color: #8FB6FF">Beta v1.0.0</span><span class="ltag ntc">공지</span><span style="font-size: 13px; color: #808080">[날짜]</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span style="font-size: 14px; font-weight: 700; color: #8FB6FF">SOkey</span><h3 style="margin: 0; font-size: 24px; font-weight: 900; color: #FFFFFF">첫 베타 공개</h3><div class="nclip"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; color: #A0A0A0"><li>효과음·효과·프리셋을 단축키로 적용</li><li>Windows · macOS 지원</li></ul></div><button type="button" class="nmore" data-act="openDetail"><span>자세히 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+</article>
+</div></div>
+</div>
+</main>
+</div>
+
+<footer class="pgfade" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; color: #808080">
+<img src="assets/img/studio-sola.png" alt="STUDIO SOLA" style="height: 16px; width: auto; display: block">
+<span>© 2026 STUDIO SOLA. Adobe Premiere는 Adobe의 상표입니다.</span>
+</footer>
+
+<div class="pf" data-cls="pfOpen">
+<div class="pf-card" role="dialog" aria-label="포트폴리오 사이트 안내" aria-hidden="true">
+<img src="assets/img/portfolio.jpg" alt="STUDIO SOLA 포트폴리오 사이트 미리보기" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #8FB6FF">PORTFOLIO</p>
+<p style="margin: 0; font-size: 18px; font-weight: 900; color: #FFFFFF">STUDIO SOLA 영상 포트폴리오</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #A0A0A0">편집 작업물을 모아 둔 포트폴리오 사이트입니다.</p>
+</div>
+<a class="pf-go" href="https://solakr.github.io/studio-sola/" target="_blank" rel="noopener" tabindex="-1"><span>포트폴리오 보러 가기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+<button type="button" class="pf-fab" data-act="pfToggle" aria-expanded="false" aria-label="포트폴리오 사이트 안내 열기">
+<span class="pf-mark"><img src="assets/img/so-mark.png" alt="" style="width: 25px; height: auto; max-width: none; display: block"></span>
+<svg class="pf-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+<span class="pf-label">포트폴리오</span>
+</button>
+</div>
+<div data-if="fbOpen">
+<div class="fbm" data-act="fbBackdrop">
+<div class="fbm-card" role="dialog" aria-modal="true" aria-labelledby="fbm-title" tabindex="-1">
+<button type="button" class="fbx" data-act="fbClose" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div data-if="fbInq">
+<div data-if="fbInqForm">
+<div class="fbhd"><p class="fbeye" style="color: #3E82FF">CONTACT</p><h2 id="fbm-title">문의 남기기</h2><p class="fbsub">버그 제보나 기능 제안을 자유롭게 남겨 주세요.</p></div>
+<div class="fbbody" data-cls="fbBusyCls">
+<div class="fbf"><span class="fbl" id="fb-kind-l">종류</span>
+<div class="fbseg" data-cls="eKindCls" role="radiogroup" aria-labelledby="fb-kind-l"><button type="button" role="radio" class="ost" data-cls="kBugOn" aria-checked="false" data-chk="kBugSel" data-act="pickBug">버그 제보</button><button type="button" role="radio" class="ost" data-cls="kIdeaOn" aria-checked="false" data-chk="kIdeaSel" data-act="pickIdea">기능 제안</button><button type="button" role="radio" class="ost" data-cls="kEtcOn" aria-checked="false" data-chk="kEtcSel" data-act="pickEtc">기타</button></div>
+<div data-if="eKind"><p class="fberr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>종류를 골라 주세요.</span></p></div></div>
+<div class="fbf"><label class="fbl" for="fb-name">이름<em>(선택)</em></label>
+<input id="fb-name" class="fbin" type="text" maxlength="30" autocomplete="nickname" placeholder="이름 또는 닉네임">
+<p class="fbnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5M12 7.5v.01"></path></svg><span>이름 미기입 시 "익명"으로 처리됩니다.</span></p></div>
+<div class="fbf"><label class="fbl" for="fb-msg">내용</label>
+<textarea id="fb-msg" class="fbin" data-cls="eMsgCls" maxlength="2000" placeholder="어떤 상황에서 어떤 문제가 있었는지, 또는 바라는 기능을 적어 주세요."></textarea>
+<div data-if="eMsg"><p class="fberr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>내용을 입력해 주세요.</span></p></div></div>
+<div class="fbf"><span class="fbl" id="fb-img-l">이미지 첨부<em>(선택 · 최대 3개)</em></span>
+<div class="fbimgs" role="group" aria-labelledby="fb-img-l"></div>
+<div data-if="fbImgErr"><p class="fberr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span class="fbimgmsg"></span></p></div>
+<p class="fbnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5M12 7.5v.01"></path></svg><span>스크린샷을 첨부하면 문제를 더 빨리 확인할 수 있습니다. 이미지 1개당 10MB까지 올릴 수 있습니다.</span></p>
+</div>
+</div>
+<div class="fbfoot">
+<div data-if="fbEmpty"><p class="fbbar warn" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>빨간색으로 표시된 칸을 채운 뒤 다시 보내 주세요.</span></p></div>
+<div data-if="fbFail"><p class="fbbar bad" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>전송하지 못했습니다. 잠시 후 다시 보내 주세요.</span></p></div>
+<button type="button" class="fbsend" data-cls="fbBusyCls" data-act="fbSend" aria-busy="false"><div data-if="fbBusy"><span class="fbspin" aria-hidden="true"></span><span>보내는 중…</span></div><div data-if="fbIdle"><span class="fbsl">보내기</span></div></button>
+</div>
+</div>
+<div data-if="fbInqDone"><div class="fbdone" role="status"><div class="fbok" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div><h2 id="fbm-title">보내 주셔서 감사합니다</h2><p>남겨 주신 내용은 직접 확인하고,<br>반영되면 업데이트 공지로 알려 드리겠습니다.</p><button type="button" class="fbclose" data-act="fbClose">닫기</button></div></div>
+</div>
+<div data-if="fbRev">
+<div data-if="fbRevForm">
+<div class="fbhd"><p class="fbeye" style="color: #3E82FF">REVIEW</p><h2 id="fbm-title">후기 남기기</h2><p class="fbsub">플러그인을 써 보신 느낌을 들려주세요.</p></div>
+<div class="fbbody" data-cls="fbBusyCls">
+<div class="fbf"><label class="fbl" for="fb-nick">닉네임</label>
+<input id="fb-nick" class="fbin" data-cls="eNickCls" type="text" maxlength="20" autocomplete="nickname" placeholder="사이트에 표시될 닉네임">
+<div data-if="eNick"><p class="fberr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>닉네임을 입력해 주세요.</span></p></div></div>
+<div class="fbf"><label class="fbl" for="fb-job">직업<em>(선택)</em></label>
+<input id="fb-job" class="fbin" type="text" maxlength="30" autocomplete="organization-title" placeholder="예: 유튜브 영상 편집자">
+</div>
+<div class="fbf"><span class="fbl" id="fb-plug-l">플러그인</span>
+<div class="fbseg" data-cls="ePlugCls" role="radiogroup" aria-labelledby="fb-plug-l"><button type="button" role="radio" class="ost" data-cls="pFitOn" aria-checked="false" data-chk="pFitSel" data-act="pickFit">SOfit</button><button type="button" role="radio" class="ost" data-cls="pKeyOn" aria-checked="false" data-chk="pKeySel" data-act="pickKey">SOkey</button></div>
+<div data-if="ePlug"><p class="fberr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>플러그인을 골라 주세요.</span></p></div></div>
+<div class="fbf"><label class="fbl" for="fb-rev">후기 내용</label>
+<textarea id="fb-rev" class="fbin" data-cls="eRevCls" maxlength="1000" placeholder="좋았던 점, 아쉬웠던 점을 편하게 적어 주세요."></textarea>
+<div data-if="eRev"><p class="fberr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>후기 내용을 입력해 주세요.</span></p></div>
+<p class="fbnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5M12 7.5v.01"></path></svg><span>남겨 주신 후기는 확인 후 사이트에 소개될 수 있으며, 닉네임은 일부를 가립니다.</span></p></div>
+</div>
+<div class="fbfoot">
+<div data-if="fbEmpty"><p class="fbbar warn" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>빨간색으로 표시된 칸을 채운 뒤 다시 보내 주세요.</span></p></div>
+<div data-if="fbFail"><p class="fbbar bad" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>전송하지 못했습니다. 잠시 후 다시 보내 주세요.</span></p></div>
+<button type="button" class="fbsend" data-cls="fbBusyCls" data-act="fbSend" aria-busy="false"><div data-if="fbBusy"><span class="fbspin" aria-hidden="true"></span><span>보내는 중…</span></div><div data-if="fbIdle"><span class="fbsl">보내기</span></div></button>
+</div>
+</div>
+<div data-if="fbRevDone"><div class="fbdone" role="status"><div class="fbok" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div><h2 id="fbm-title">후기 감사합니다</h2><p>남겨 주신 후기는 확인 후<br>사이트에 소개될 수 있습니다.</p><button type="button" class="fbclose" data-act="fbClose">닫기</button></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
