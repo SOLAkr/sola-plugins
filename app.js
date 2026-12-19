@@ -582,6 +582,51 @@
       $$('span', box).forEach(function (s) { if (/^Beta v[\d.]+$/.test(s.textContent.trim())) s.textContent = 'Beta v' + l.ver; });
     });
   }
+  // ---------- macOS 터미널 한 줄 설치 (12-19 사용자: 맥 경고 창 없이) ----------
+  // 터미널(curl)로 받은 파일은 macOS 경고 표시가 안 붙음 → mac/install.sh 가 Release의 Mac zip을 받아 다운로드 폴더에 풀고 설치하기.command 실행.
+  (function () {
+    var hint = $$('[data-if="osMac"] p').filter(function (p) { return /SO Hub는 Windows만/.test(p.textContent); })[0];
+    if (!hint) return;
+    var BASE = 'curl -fsSL https://solakr.github.io/sola-plugins/mac/install.sh | bash -s -- ';
+    var CH = [['all', '전체'], ['SOfit', 'SOfit'], ['SOkey', 'SOkey']], cur = 'all';
+    var st = document.createElement('style');
+    st.textContent = '.mterm{display:flex;flex-direction:column;gap:14px;padding:24px 28px;border-radius:20px;background:#111111;border:1px solid rgba(255,255,255,0.08)}' +
+      '.mterm h4{margin:0;font-size:18px;font-weight:900;color:#FFFFFF}.mterm .mt-s{margin:0;font-size:14px;line-height:1.6;color:#A0A0A0}' +
+      '.mterm .mt-c{display:inline-flex;align-self:flex-start;gap:4px;padding:4px;border-radius:12px;background:#0A0A0A;border:1px solid rgba(255,255,255,0.06)}' +
+      '.mterm .mt-c button{border:0;background:none;color:#808080;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:9px;cursor:pointer}' +
+      '.mterm .mt-c button[aria-pressed="true"]{background:rgba(255,255,255,0.08);color:#FFFFFF}' +
+      '.mterm .mt-l{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:12px;background:#0A0A0A;border:1px solid rgba(255,255,255,0.08)}' +
+      '.mterm code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#D0D0D0;user-select:all;scrollbar-width:none}' +
+      '.mterm code::-webkit-scrollbar{display:none}' +
+      '.mterm .mt-cp{flex:none;border:0;border-radius:9px;padding:8px 14px;background:#2B6EF0;color:#FFFFFF;font:inherit;font-size:13px;font-weight:700;cursor:pointer}' +
+      '.mterm ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:#A0A0A0}.mterm ol b{color:#D0D0D0}';
+    document.head.appendChild(st);
+    var code = h('code', { text: BASE + cur });
+    var cp = h('button', { type: 'button', class: 'mt-cp', text: '복사' });
+    var chips = h('div', { class: 'mt-c', role: 'group', 'aria-label': '설치할 플러그인' }, CH.map(function (c) {
+      return h('button', { type: 'button', 'data-v': c[0], 'aria-pressed': c[0] === cur ? 'true' : 'false', text: c[1] });
+    }));
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      cur = b.getAttribute('data-v'); code.textContent = BASE + cur;
+      $$('button', chips).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+    cp.addEventListener('click', function () {
+      var t = code.textContent, done = function () { cp.textContent = '복사됨'; setTimeout(function () { cp.textContent = '복사'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { selectCode(); });
+      else selectCode();
+    });
+    function selectCode() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); cp.textContent = '복사됨'; } catch (e) {} }
+    var steps = h('ol');
+    steps.innerHTML = '<li><b>⌘ + Space</b>를 누르고 <b>터미널</b>을 입력해 엽니다.</li><li>아래 줄을 복사해 붙여 넣고 <b>Return</b>을 누릅니다.</li><li>설치가 끝나면 프리미어를 다시 켜 주세요.</li>';
+    var box = h('div', { class: 'mterm' }, [
+      h('h4', { text: '터미널로 설치 (추천)' }),
+      h('p', { class: 'mt-s', text: '파일을 받아 여는 방식은 macOS가 "확인되지 않은 개발자" 창으로 막을 수 있습니다. 이 방법은 그 창 없이 최신 버전을 바로 설치합니다.' }),
+      steps, chips, h('div', { class: 'mt-l' }, [code, cp]),
+      h('p', { class: 'mt-s', style: 'font-size:13px;color:#808080', text: '받은 폴더는 다운로드 폴더에 남습니다. 지울 때는 그 안의 제거하기.command를 열어 주세요.' })
+    ]);
+    hint.parentNode.insertBefore(box, hint.nextSibling);
+  })();
   window.SOLA_TEST_RELEASES = wireDownloads; // 시험용(가짜 Release 목록 넣어 보기)
   wireDownloads(null);
   try {
