@@ -591,7 +591,8 @@
     document.head.appendChild(st);
     $$('[data-if="osWin"], [data-if="osMac"]').forEach(function (tab) {
       var first = $('.dlrow', tab); if (!first) return;
-      var box = h('div', { class: 'trust', role: 'list', 'aria-label': '안심하고 받으세요' });
+      // rv = 다른 칸과 같은 아래→위 페이드 인(onScroll이 400ms마다 rv 요소를 살핌), 화면에 들어올 때 올라옴
+      var box = h('div', { class: 'trust rv', style: '--i: 0', role: 'list', 'aria-label': '안심하고 받으세요' });
       B.forEach(function (b) {
         var it = h('span', { class: 'tb', role: 'listitem', tabindex: '0' });
         it.innerHTML = IC[b[0]] + '<span>' + b[1] + '</span><span class="tt" role="tooltip">' + b[2] + '</span>';
@@ -616,7 +617,9 @@
         if (!vt) {
           vt = h('a', { class: 'vtlink', target: '_blank', rel: 'noopener', title: '이 파일을 백신 70여 개로 검사한 결과 보기 (VirusTotal)' });
           vt.innerHTML = SHIELD + '<span>백신 검사</span>';
-          a.parentNode.insertBefore(vt, v || a);
+          // 버전 글자(또는 통합 폴더의 "플러그인 2개") 앞에
+          var meta = v || (a.previousElementSibling && a.previousElementSibling.tagName === 'SPAN' ? a.previousElementSibling : a);
+          a.parentNode.insertBefore(vt, meta);
         }
         vt.href = 'https://www.virustotal.com/gui/file/' + l.sha;
       } else if (vt) vt.parentNode.removeChild(vt);
