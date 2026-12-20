@@ -143,6 +143,7 @@
   // 고정 압정은 허브와 같은 동그라미 아이콘. 캡슐 색은 사이트 것 그대로.
   var PIN_SVG = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><g transform="rotate(40 8 8)"><rect x="5" y="1.2" width="6" height="2.2" rx="1.1"/><path d="M6.1 3.2h3.8l.7 4.9H5.4z"/><rect x="3.4" y="7.7" width="9.2" height="1.9" rx=".95"/><rect x="7.35" y="9.2" width="1.3" height="5.6" rx=".65"/></g></svg>';
   var TABCAP = { hub: 'SO Hub', fit: 'SOfit', key: 'SOkey' };
+  function ntabs(n) { return n.tabs && n.tabs.length ? n.tabs : [n.tab || 'gen']; }   // 12-20: 보이는 곳 여러 개(서버 tabs)
   (function () {
     var st = document.createElement('style');
     st.textContent =
@@ -173,11 +174,11 @@
     if (n.pinned) { pin = h('span', { class: 'npin', title: '고정' }); pin.innerHTML = PIN_SVG; }
     var meta = h('div', { class: 'nmeta' }, [
       pin,
-      TABCAP[n.tab] ? h('span', { class: 'ncap', text: TABCAP[n.tab] }) : null,   // 전체(gen)는 캡슐 없음
+    ].concat(ntabs(n).filter(function (t) { return TABCAP[t]; }).map(function (t) { return h('span', { class: 'ncap', text: TABCAP[t] }); }), [   // 전체(gen)는 캡슐 없음, 12-20 여러 개
       h('span', { class: 'ltag ' + (n.kind === 'upd' ? 'upd' : 'ntc'), text: n.kind === 'upd' ? '업데이트' : '공지' }),
       n.ver ? h('span', { class: 'nver', text: 'v' + n.ver }) : null,
       h('span', { class: 'ndate', text: (n.date || '').replace(/-/g, '.') })
-    ]);
+    ]));
     // 한 줄 = 한 줄(점 없음). 줄 앞 표시(섞어 써도 됨): \ = 점(•) · "> " = 왼쪽 세로줄(인용) · "# " = 굵게
     var ul = h('ul', { style: 'margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 2px !important; font-size: 16px; line-height: 1.5; color: #A0A0A0' },
       (n.lines || []).map(function (s) {
@@ -191,7 +192,7 @@
       h('h3', { style: 'margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF', text: n.title }),
       h('div', { class: 'nclip' }, [ul]), more
     ]);
-    return h('div', { class: 'pin', 'data-ntab': n.tab === 'gen' ? 'gen' : n.tab, style: 'height: auto; display: flex; flex-direction: column' }, [h('article', { class: 'nent adm' }, [meta, main])]);
+    return h('div', { class: 'pin', 'data-ntab': ntabs(n).join(','), style: 'height: auto; display: flex; flex-direction: column' }, [h('article', { class: 'nent adm' }, [meta, main])]);
   }  // 공지 불러오기: 페이지를 열 때 + 열어 둔 동안 2분마다(창이 보일 때만) + 공지 페이지를 열 때 + 다른 창에 갔다 돌아올 때.
   // 바뀐 게 있을 때만 다시 그림. 공지 글을 자세히 보는 중이면 그 글이 사라지지 않게 목록으로 돌아올 때 반영.
   var noticeJson = '', noticePending = null, noticeAt = 0;
@@ -449,7 +450,7 @@
     setIf('nGen', t === 'all'); setIf('nHub', t === 'all' || t === 'hub'); setIf('nFit', t === 'all' || t === 'fit'); setIf('nKey', t === 'all' || t === 'key');
     // 서버에서 불러온 공지: 전체 탭엔 모두, 플러그인 탭엔 그 플러그인 글만(사이트 공통 글은 전체에만)
     var shown = 0;
-    $$('[data-ntab]').forEach(function (e) { var on = t === 'all' || e.getAttribute('data-ntab') === t; e.classList.toggle('off', !on); if (on) shown++; });
+    $$('[data-ntab]').forEach(function (e) { var on = t === 'all' || e.getAttribute('data-ntab').split(',').indexOf(t) >= 0; e.classList.toggle('off', !on); if (on) shown++; });
     var empty = $('.nempty'); if (empty) empty.style.display = NOTICES_LOADED && !shown ? '' : 'none';
     ['all', 'hub', 'fit', 'key'].forEach(function (k) { setCls('tab' + k.charAt(0).toUpperCase() + k.slice(1) + 'On', t === k ? 'on' : ''); });
     applyNotice();
