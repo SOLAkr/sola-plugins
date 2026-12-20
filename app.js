@@ -586,7 +586,14 @@
   function linkMake() {
     if (LK.busy) return; LK.busy = true;
     var mk = lkEl.querySelector('.mq-mk'); mk.disabled = true;
-    (localStorage.getItem(GRP_KEY) ? Promise.resolve() : grpSync()).then(function () { return grp('pin', { gid: localStorage.getItem(GRP_KEY) || '' }); }).then(function (j) {
+    // 12-20 고침: 보낸 문의가 없으면 묶음 열쇠가 없어 "연결 정보를 찾지 못했습니다" → 서버에서 바로 받고, 기억한 열쇠가 서버에 없으면 한 번 새로
+    function ensure(fresh) {
+      if (localStorage.getItem(GRP_KEY) && !fresh) return Promise.resolve();
+      return grp('sync', { gid: fresh ? '' : (localStorage.getItem(GRP_KEY) || ''), codes: tkList().slice(-50).map(function (t) { return t.code; }) })
+        .then(function (j) { try { localStorage.setItem(GRP_KEY, j.gid); } catch (e) {} });
+    }
+    function pinGet() { return ensure().then(function () { return grp('pin', { gid: localStorage.getItem(GRP_KEY) || '' }); }); }
+    pinGet().catch(function () { return ensure(true).then(pinGet); }).then(function (j) {
       linkStop(); LK.pin = j.pin; LK.err = ''; linkRender();
       var end = Date.now() + (j.minutes || 10) * 60000, n = lkEl.querySelector('.mq-made-n'), l = lkEl.querySelector('.mq-made-l');
       function tick() {
