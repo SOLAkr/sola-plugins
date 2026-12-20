@@ -225,7 +225,8 @@
   var Q_SVG = '<svg class="rc-q" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.4 7.3 4.5 9.9 4.5 13.4V18h5.6v-5.4H7.4c.1-1.9 1.1-3.3 3-4.2L9.6 6zm9 0c-3.2 1.3-5.1 3.9-5.1 7.4V18h5.6v-5.4h-2.7c.1-1.9 1.1-3.3 3-4.2L18.6 6z"></path></svg>';
   function reviewCard(rv, extra) {
     var k = rv.plugin === 'SOkey' ? 'key' : 'fit';
-    var top = h('div', { class: 'rc-top' }, [h('span', { class: 'rc-chip ' + k, text: rv.plugin === 'SOkey' ? 'SOkey' : 'SOfit' })]);
+    var chip = h('span', { class: 'rc-chip ' + k, text: rv.plugin === 'SOkey' ? 'SOkey' : 'SOfit' });
+    var top = h('div', { class: 'rc-top' }, [rv.rating ? h('span', { class: 'rc-l' }, [chip, starLine(rv.rating, 'rc-stars')]) : chip]);
     top.insertAdjacentHTML('beforeend', Q_SVG);
     var a = h('article', Object.assign({ class: 'rc ' + k }, extra || {}), [
       top,
@@ -254,8 +255,80 @@
     });
     setCls('rvFiltCls', ''); // 거르기는 카드를 다시 만들어서 함(CSS로 숨기면 줄에 빈틈이 생김)
   }
+  // ---------- 별점 (12-21 사용자: 꼭 고르게 + 평균 표시) — 디자인에 없어 여기서 만들어 넣음 ----------
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.95 6.5.72-4.85 4.4 1.35 6.4L12 17.02 6.25 20.27l1.35-6.4-4.85-4.4 6.5-.72z"/></svg>';
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.fbstars{display:inline-flex;align-self:flex-start;gap:2px;padding:4px 6px;border-radius:14px;background:#0A0A0A;border:1px solid rgba(255,255,255,0.1);transition:border-color .2s}' +
+      '.fbstars.err{border-color:rgba(255,107,107,.7)}' +
+      '.fbstars button{appearance:none;border:0;background:none;cursor:pointer;padding:6px 4px;line-height:0;color:#3A3A3A;transition:color .15s,transform .15s}' +
+      '.fbstars button svg{width:28px;height:28px;fill:currentColor}' +
+      '.fbstars button.on,.fbstars.hv button.hv{color:#FFC24B}.fbstars.hv button:not(.hv){color:#3A3A3A}' +
+      '.fbstars button:hover{transform:scale(1.08)}.fbstars button:focus-visible{outline:2px solid #8FB6FF;outline-offset:1px;border-radius:6px}' +
+      '.fbstar-t{align-self:center;margin-left:10px;font-size:14px;font-weight:700;color:#A0A0A0}' +
+      '.rc-l{display:inline-flex;align-items:center;gap:10px}' +
+      '.stars{display:inline-flex;gap:1px;line-height:0}.stars svg{width:15px;height:15px;fill:#3A3A3A}.stars svg.f{fill:#FFC24B}' +
+      '.rvavg{display:inline-flex;align-items:center;gap:10px;margin:2px 0 0;font-size:15px;color:#A0A0A0}' +
+      '.rvavg b{font-size:22px;font-weight:900;color:#FFFFFF}.rvavg .stars svg{width:18px;height:18px}' +
+      '.dltotal{display:inline-flex;align-items:center;gap:8px;margin:2px 0 0;font-size:15px;color:#A0A0A0}.dltotal b{color:#FFFFFF;font-weight:800}.dltotal svg{color:#6FA0FF}';
+    document.head.appendChild(st);
+    var plug = document.getElementById('fb-plug-l'), f = plug && plug.closest('.fbf');
+    if (!f) return;
+    var NAMES = ['', '별로예요', '아쉬워요', '보통이에요', '좋아요', '최고예요'];
+    var row = h('div', { class: 'fbstars', 'data-cls': 'eStarCls', role: 'radiogroup', 'aria-labelledby': 'fb-star-l' });
+    for (var i = 1; i <= 5; i++) {
+      var b = h('button', { type: 'button', role: 'radio', 'data-act': 'pickStar', 'data-v': String(i), 'aria-checked': 'false', 'aria-label': i + '점 · ' + NAMES[i] });
+      b.innerHTML = STAR; row.appendChild(b);
+    }
+    // 마우스를 올린 별까지 미리 밝게
+    row.addEventListener('mouseover', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var v = +b.getAttribute('data-v'); row.classList.add('hv');
+      $$('button', row).forEach(function (x) { x.classList.toggle('hv', +x.getAttribute('data-v') <= v); });
+      tx.textContent = NAMES[v];
+    });
+    row.addEventListener('mouseleave', function () { row.classList.remove('hv'); renderStars(); });
+    var tx = h('span', { class: 'fbstar-t', 'aria-hidden': 'true' });
+    var err = h('div', { 'data-if': 'eStar', class: 'off' });
+    err.innerHTML = '<p class="fberr" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg><span>별점을 골라 주세요.</span></p>';
+    var box = h('div', { class: 'fbf' }, [h('span', { class: 'fbl', id: 'fb-star-l', text: '별점' }), h('div', { style: 'display:flex;flex-wrap:wrap;align-items:center' }, [row, tx]), err]);
+    f.parentNode.insertBefore(box, f.nextSibling);
+    renderStars = function () {
+      var v = (FB && FB.star) || 0;
+      $$('button', row).forEach(function (x) { var n = +x.getAttribute('data-v'); x.classList.toggle('on', n <= v); x.setAttribute('aria-checked', n === v ? 'true' : 'false'); });
+      tx.textContent = v ? NAMES[v] : '';
+    };
+  })();
+  function renderStars() {}
+  function starLine(r, cls) {
+    var w = h('span', { class: 'stars ' + (cls || ''), role: 'img', 'aria-label': '별점 ' + r + '점' });
+    var o = ''; for (var i = 1; i <= 5; i++) o += STAR.replace('<svg ', '<svg class="' + (i <= Math.round(r) ? 'f' : '') + '" ');
+    w.innerHTML = o; return w;
+  }
+  // 사용 후기 제목 아래: 평균 ★ 4.8 · 별점 N개 (별점 있는 게시 후기만)
+  function renderAvg() {
+    var head = $('.rv-rvw > div'); if (!head) return;
+    var p = $('.rvavg', head), rated = REVIEWS.filter(function (r) { return r.rating >= 1 && r.rating <= 5; });
+    if (!rated.length) { if (p) p.parentNode.removeChild(p); return; }
+    var avg = rated.reduce(function (a, r) { return a + r.rating; }, 0) / rated.length;
+    if (!p) { p = h('p', { class: 'rvavg' }); head.appendChild(p); }
+    p.textContent = '';
+    p.appendChild(h('b', { text: avg.toFixed(1) })); p.appendChild(starLine(avg)); p.appendChild(h('span', { text: '별점 ' + rated.length + '개 평균' }));
+  }
+  // 다운로드 제목 아래: 누적 다운로드 N회 (GitHub Release 파일들의 받은 횟수 합)
+  function dlTotal(rels) {
+    var head = $('.rv-dl'); if (!head || !Array.isArray(rels)) return;
+    var n = 0;
+    rels.forEach(function (r) { if (r.draft || r.prerelease) return; (r.assets || []).forEach(function (a) { if (/\.zip$/i.test(a.name || '')) n += a.download_count || 0; }); });
+    var p = $('.dltotal', head);
+    if (!n) { if (p) p.parentNode.removeChild(p); return; }
+    if (!p) { p = h('p', { class: 'dltotal' }); head.appendChild(p); }
+    p.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+    p.appendChild(document.createTextNode('누적 다운로드 ')); p.appendChild(h('b', { text: n.toLocaleString('ko-KR') + '회' }));
+  }
   function renderReviews(loaded) {
     var n = REVIEWS.length;
+    renderAvg();
     setIf('rvEmpty', loaded && n === 0); setIf('rvHasAny', n > 0);
     setIf('rvFew', n > 0 && n <= 3); setIf('rvMany', n > 3);
     if (n > 0 && n <= 3) {
@@ -285,7 +358,7 @@
   function fbMissing() {
     var e = {};
     if (FB.t === 'inq') { if (!FB.kind) e.kind = 1; if (!fbVal('fb-msg')) e.msg = 1; }
-    else { if (!fbVal('fb-nick')) e.nick = 1; if (!FB.plug) e.plug = 1; if (!fbVal('fb-rev')) e.rev = 1; }
+    else { if (!fbVal('fb-nick')) e.nick = 1; if (!FB.plug) e.plug = 1; if (!FB.star) e.star = 1; if (!fbVal('fb-rev')) e.rev = 1; }
     return e;
   }
   function renderFb() {
@@ -299,7 +372,8 @@
     $$('.fbsend').forEach(function (b) { b.setAttribute('aria-busy', busy ? 'true' : 'false'); });
     setIf('fbEmpty', on && FB.st === 'empty'); setIf('fbFail', on && FB.st === 'fail');
     $$('.fbsl').forEach(function (s) { s.textContent = on && FB.st === 'fail' ? '다시 보내기' : '보내기'; });
-    ['kind', 'msg', 'nick', 'plug', 'rev'].forEach(function (k) {
+    renderStars();
+    ['kind', 'msg', 'nick', 'plug', 'star', 'rev'].forEach(function (k) {
       var K = k.charAt(0).toUpperCase() + k.slice(1);
       setIf('e' + K, !!E[k]); setCls('e' + K + 'Cls', E[k] ? 'err' : '');
     });
@@ -345,7 +419,7 @@
     if (Object.keys(errs).length) { fbSet({ st: 'empty', errs: errs }); return; }
     var req = FB.t === 'inq'
       ? ['/api/contact', { topic: { bug: '버그 제보', idea: '기능 제안', etc: '기타' }[FB.kind], name: fbVal('fb-name') || '익명', message: fbVal('fb-msg') }]
-      : ['/api/review', { nickname: fbVal('fb-nick'), job: fbVal('fb-job'), plugin: FB.plug === 'fit' ? 'SOfit' : 'SOkey', message: fbVal('fb-rev') }];
+      : ['/api/review', { nickname: fbVal('fb-nick'), job: fbVal('fb-job'), plugin: FB.plug === 'fit' ? 'SOfit' : 'SOkey', rating: FB.star, message: fbVal('fb-rev') }];
     var token = ++fbToken;
     fbSet({ st: 'sending', errs: {} });
     var files = FB.t === 'inq' ? IMGS.map(function (x) { return x.f; }) : [];
@@ -712,6 +786,7 @@
     fbBackdrop: function (b, e) { if (e.target === b) closeFb(); },
     pickBug: function () { FB.kind = 'bug'; fbClearErr('kind'); renderFb(); }, pickIdea: function () { FB.kind = 'idea'; fbClearErr('kind'); renderFb(); },
     pickEtc: function () { FB.kind = 'etc'; fbClearErr('kind'); renderFb(); },
+    pickStar: function (b) { FB.star = +b.getAttribute('data-v'); fbClearErr('star'); renderFb(); },
     pickFit: function () { FB.plug = 'fit'; fbClearErr('plug'); renderFb(); }, pickKey: function () { FB.plug = 'key'; fbClearErr('plug'); renderFb(); }
   };
 
@@ -894,6 +969,7 @@
   function plugOf(box) { var h = box && $('h3', box); return h ? h.textContent.replace(/\s+/g, '') : ''; }
   function wireDownloads(rels) {
     var L = { win: latest(rels, 'win'), mac: latest(rels, 'mac') };
+    dlTotal(rels);
     // 다운로드 줄: 버튼 주소 + 버전 글자 (어느 탭 안의 줄인지로 운영체제를 정함)
     $$('.dlrow').forEach(function (row) {
       var os = row.closest('[data-if="osMac"]') ? 'mac' : 'win';
