@@ -314,10 +314,11 @@
       $$('[data-chk="p' + x[0] + 'Sel"]').forEach(function (b) { b.setAttribute('aria-checked', sel ? 'true' : 'false'); });
     });
   }
+  function fbSetDone() { myqDone(); }
   function fbSet(patch) {
     Object.keys(patch).forEach(function (k) { FB[k] = patch[k]; });
     if (FB.st === 'empty' && !Object.keys(FB.errs || {}).length) FB.st = 'idle'; // 빨간 칸을 다 채우면 알림 막대도 사라짐
-    renderFb();
+    renderFb(); fbSetDone();
   }
   function fbClearErr(k) { if (FB && FB.errs && FB.errs[k]) { var e = Object.assign({}, FB.errs); delete e[k]; fbSet({ errs: e }); } }
   function openFb(t) {
@@ -336,7 +337,7 @@
   function sendFeedback(path, body) {
     if (!API) return Promise.reject(new Error('no server'));
     return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function () { return {}; }); });
   }
   function fbSend() {
     if (!FB || FB.st === 'sending') return;
@@ -348,7 +349,9 @@
     var token = ++fbToken;
     fbSet({ st: 'sending', errs: {} });
     var files = FB.t === 'inq' ? IMGS.map(function (x) { return x.f; }) : [];
-    Promise.all(files.map(shrinkImg)).then(function (images) { if (images.length) req[1].images = images; return sendFeedback(req[0], req[1]); }).then(function () { if (token === fbToken && FB) fbSet({ st: 'done' }); },
+    Promise.all(files.map(shrinkImg)).then(function (images) { if (images.length) req[1].images = images; return sendFeedback(req[0], req[1]); }).then(function (j) {
+      if (req[0] === '/api/contact' && j && j.code) { tkAdd(j.code, j.no); grpSync().catch(function () {}); } // 12-20 내 문의: 이 브라우저에 확인 코드 저장 + 연결된 허브에도 바로 보이게 묶음에 넣음
+      if (token === fbToken && FB) fbSet({ st: 'done', no: j && j.no, code: j && j.code }); },
       function () { if (token === fbToken && FB) fbSet({ st: 'fail' }); });
   }
   [['fb-msg', 'msg'], ['fb-nick', 'nick'], ['fb-rev', 'rev']].forEach(function (x) {
@@ -421,6 +424,280 @@
       im.src = url;
     });
   }
+
+  // ---------- 내 문의 확인 (12-20, 사용자 "사이트에 창구"·"보이는 건 넘버링", 화면은 디자인의 .myq 창·오른쪽 아래 문의 카드) ----------
+  // 문의를 보내면 서버가 no(보이는 번호 #)와 code(숨은 확인 코드 XXXX-XXXX)를 줌 → 이 브라우저 localStorage solaTickets에 저장 → 창을 열면 서버에서 답변을 읽음.
+  // 다른 기기에서는 확인 코드를 넣어 봄. 계정·이메일 없음. 답변은 관리자 화면에서 씀.
+  var TK_KEY = 'solaTickets', TK_SEEN = 'solaTicketsSeen';
+  function tkList() { try { var a = JSON.parse(localStorage.getItem(TK_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function tkSave(a) { try { localStorage.setItem(TK_KEY, JSON.stringify(a.slice(-50))); } catch (e) {} }
+  function tkAdd(code, no) { var a = tkList().filter(function (x) { return x.code !== code; }); a.push({ code: code, no: no || 0, at: new Date().toISOString() }); tkSave(a); }
+  function tkSeen() { try { return JSON.parse(localStorage.getItem(TK_SEEN) || '{}') || {}; } catch (e) { return {}; } }
+  function tkFetch(codes) {
+    if (!API) return Promise.reject(new Error('no server'));
+    return fetch(API + '/api/tickets?codes=' + encodeURIComponent(codes.join(',')), { cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ''); return j; }); });
+  }
+  // 받침에 맞는 조사: 숫자 끝이 3·6·0이면 "으로"(삼·육·영/십·백·천), 나머지는 "로"
+  function roOf(n) { return /[360]$/.test(String(n)) ? '으로' : '로'; }
+  var MQ = { open: false, st: 'idle', rows: null, look: false, lookBusy: false, lookErr: false, last: null };
+  var mqTpl = (function () { var t = $('[data-tpl="myqCard"]'); if (t && t.parentNode) t.parentNode.removeChild(t); return t; })();
+  function mqDate(s) { return (s || '').slice(0, 10).replace(/-/g, '.'); }
+  function mqKind(t) { return /^버그 제보 · /.test(t || '') ? '패널 제보' : (t || '문의'); }
+  function mqCard(r, isNew) {
+    var c = mqTpl.cloneNode(true); c.removeAttribute('data-tpl'); c.removeAttribute('data-cls');
+    c.className = 'mq ' + (r.answer ? (isNew ? 'new' : 'ok') : 'wait');
+    $('.mq-st', c).textContent = r.answer ? (isNew ? '새 답변' : '답변 완료') : '확인 중';
+    $('.mq-meta', c).textContent = mqKind(r.topic) + ' · #' + r.no + ' · ' + mqDate(r.date);
+    $('.mq-qt', c).textContent = r.question || '';
+    var q = $('.mq-q', c), more = $('.mq-more', c); q.removeAttribute('data-act');
+    var long = (r.question || '').length > 90 || (r.question || '').split('\n').length > 2;
+    if (long) c.classList.add('long'); else if (more) more.style.display = 'none';
+    q.addEventListener('click', function () {
+      if (!long || String(getSelection())) return;
+      var on = c.classList.toggle('open'); q.setAttribute('aria-expanded', on ? 'true' : 'false'); if (more) more.textContent = on ? '접기' : '더 보기';
+    });
+    var a = $('.mq-a', c);
+    if (r.answer) {
+      var hs = a.querySelectorAll('.mq-ah span'); if (hs.length) hs[hs.length - 1].textContent = '· ' + mqDate(r.answered);
+      $('.mq-at', a).textContent = r.answer;
+    } else {
+      var w = document.createElement('p'); w.className = 'mq-wait'; w.textContent = '답변을 준비하고 있습니다. 확인 후 이곳에 답변이 표시됩니다.';
+      a.parentNode.replaceChild(w, a);
+    }
+    return c;
+  }
+  function renderMyq() {
+    setIf('myqOpen', MQ.open);
+    setIf('myqLoading', MQ.st === 'loading'); setIf('myqFail', MQ.st === 'fail');
+    setIf('myqEmpty', MQ.st === 'ok' && !(MQ.rows && MQ.rows.length)); setIf('myqList', MQ.st === 'ok' && !!(MQ.rows && MQ.rows.length));
+    setIf('myqLookOpen', MQ.look); setCls('myqLookOpenCls', MQ.look ? 'open' : '');
+    var lt = $('.mq-lt'); if (lt) lt.setAttribute('aria-expanded', MQ.look ? 'true' : 'false');
+    setIf('myqLookBusy', MQ.lookBusy); setCls('myqLookBusyCls', MQ.lookBusy ? 'busy' : '');
+    setIf('myqLookErr', !!MQ.lookErr); setCls('myqLookErrCls', MQ.lookErr ? 'err' : '');
+    var em = $('[data-if="myqLookErr"] span'); if (em && MQ.lookErr) em.textContent = MQ.lookErr;
+    if (MQ.open || FB) setCls('pgLock', 'lock'); else setCls('pgLock', '');
+  }
+  function mqList(rows) {
+    var L = $('[data-list="myq"]'); if (!L || !mqTpl) return;
+    L.textContent = '';
+    var by = {}; rows.forEach(function (r) { by[r.code] = r; });
+    var seen = tkSeen();
+    rows.slice().sort(function (a, b) { return b.no - a.no; }).forEach(function (r) { L.appendChild(mqCard(r, r.answer && seen[r.code] !== r.answered)); }); // 최근 문의 먼저
+    rows.forEach(function (r) { if (r.answer) seen[r.code] = r.answered; }); // 창에서 본 답변은 읽음
+    try { localStorage.setItem(TK_SEEN, JSON.stringify(seen)); } catch (e) {}
+    mqBadge(0);
+  }
+  // ---- SO Hub와 연결(12-20, 사용자 "한 번만 연동하면 양쪽에 같이") ----
+  // 서버 묶음 열쇠(gid)는 이 브라우저에만 숨겨 둠(localStorage solaGroup). 목록 = 묶음 전체(이 브라우저 + 연결된 허브에서 보낸 문의).
+  // 연결: 허브 문의 탭 [사이트와 연결] → 6자리 번호(10분) → 여기 [SO Hub와 연결]에 입력.
+  var GRP_KEY = 'solaGroup', LINKED = false;
+  function grp(act, body) {
+    if (!API) return Promise.reject(new Error(''));
+    return fetch(API + '/api/group/' + act, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ''); return j; }); });
+  }
+  function grpSync() {
+    var refs = tkList().slice(-50), gid = localStorage.getItem(GRP_KEY) || '';
+    if (!refs.length && !gid) return Promise.resolve([]);
+    return grp('sync', { gid: gid, codes: refs.map(function (t) { return t.code; }) }).then(function (j) {
+      try { localStorage.setItem(GRP_KEY, j.gid); } catch (e) {}
+      LINKED = !!j.linked; linkRender(); return j.tickets || [];
+    });
+  }
+  function myqLoad() {
+    if (!tkList().length && !localStorage.getItem(GRP_KEY)) { MQ.st = 'ok'; MQ.rows = []; linkRender(); renderMyq(); return; }
+    MQ.st = 'loading'; renderMyq();
+    grpSync().then(function (rows) { MQ.rows = rows; MQ.st = 'ok'; mqList(rows); renderMyq(); },
+      function () { MQ.st = 'fail'; renderMyq(); });
+  }
+  var LK = { open: false, busy: false, err: '', pin: '' }, lkEl = null;
+  var LK_CSS = '.mq-hub [hidden]{display:none!important}.mq-hub{border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08)}.mq-hub .mq-look{border-top:0;padding-top:0}.mq-hub .mq-lp{padding-bottom:8px}' +
+    '.mq-hub-on{display:flex;align-items:center;gap:8px;min-height:44px;font:500 14px Pretendard,system-ui,sans-serif;color:#7FE0B4}' +
+    '.mq-hub-on i{width:7px;height:7px;border-radius:50%;background:#34C78C;box-shadow:0 0 8px rgba(52,199,140,.6)}' +
+    '.mq-hub-on button{margin-left:auto;appearance:none;border:0;background:transparent;color:#808080;font:500 13px Pretendard,system-ui,sans-serif;cursor:pointer;padding:6px 0}' +
+    '.mq-hub-on button:hover{color:#EEEEEE}.mq-hub-on button.sure{color:#FF8A8A}.mq-pin{letter-spacing:.3em;font-variant-numeric:tabular-nums}' +
+    '.mq-in{display:flex;flex-direction:column;gap:10px}.mq-mk,.mq-made-f button{appearance:none;border:0;background:transparent;padding:4px 0;color:#8FB6FF;font:500 13px Pretendard,system-ui,sans-serif;cursor:pointer;align-self:flex-start}.mq-mk:hover,.mq-made-f button:hover{color:#FFFFFF}' +
+    '.mq-made{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 4px;text-align:center}.mq-made-t{margin:0;font-size:13px;line-height:1.55;color:#A0A0A0}' +
+    '.mq-made-n{font:700 30px/1.1 "SFMono-Regular",Consolas,monospace;letter-spacing:.2em;color:#FFFFFF}.mq-made-n.old{color:#606060;text-decoration:line-through}' +
+    '.mq-made-f{display:flex;align-items:center;gap:14px;font-size:13px;color:#808080;font-variant-numeric:tabular-nums}.mq-made-l{min-width:5.6em;text-align:right}' +
+    '.fbsend.mq-go:disabled{background:#2A2A2A;color:#707070;cursor:default;opacity:1}.fbsend.mq-go.busy:disabled{background:#2B6EF0;color:#FFFFFF;opacity:.85;cursor:progress}';
+  (function () { var st = document.createElement('style'); st.textContent = LK_CSS; document.head.appendChild(st); })();
+  function linkBuild() {
+    var look = $('.mq-look'); if (!look || lkEl) return;
+    var chev = look.querySelector('.mq-chev');
+    lkEl = document.createElement('div'); lkEl.className = 'mq-hub';
+    // 12-20 사용자 "연결 방식으로, 다른 기기(확인 코드) 칸은 빼자": 디자인의 "다른 기기에서 보낸 문의 보기"는 숨기고 이 칸 하나로 —
+    //   받은 번호 입력(허브·다른 기기에서 만든 번호) 또는 이 기기에서 번호 만들기(폰·다른 PC 사이트, 허브에서 입력)
+    look.style.display = 'none';
+    lkEl.innerHTML = '<div class="mq-hub-on" hidden><i></i><span>다른 기기와 연결됨</span><button type="button" class="mq-unl">연결 끊기</button></div>' +
+      '<div class="mq-look mq-hub-off"><button type="button" class="mq-lt" aria-expanded="false"><span>SO Hub·다른 기기와 연결</span></button>' +
+      '<div class="mq-lp" hidden><div class="mq-in"><label class="fbl" for="myq-pin">받은 연결 번호</label><div class="mq-lrow"><input id="myq-pin" class="fbin mq-code mq-pin" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="예: 482 913">' +
+      '<button type="button" class="fbsend mq-go"><span>연결</span></button></div><p class="fberr" role="alert" hidden><span></span></p>' +
+      '<p class="fbnote"><span>SO Hub 문의 탭의 [사이트와 연결]이나 다른 기기의 [번호 만들기]에서 나온 6자리 번호를 입력해 주세요. 연결하면 두 곳의 문의와 답변이 함께 보입니다.</span></p>' +
+      '<button type="button" class="mq-mk">번호가 없다면 이 기기에서 번호 만들기</button></div>' +
+      '<div class="mq-made" hidden><p class="mq-made-t">다른 기기의 [내 문의 확인] → [받은 연결 번호]나 SO Hub에 이 번호를 입력해 주세요.</p><div class="mq-made-n"></div>' +
+      '<div class="mq-made-f"><span class="mq-made-l"></span><button type="button" class="mq-cp">복사</button><button type="button" class="mq-mk2">새 번호</button><button type="button" class="mq-back">번호 입력으로</button></div></div></div></div>';
+    if (chev) lkEl.querySelector('.mq-lt').appendChild(chev.cloneNode(true));
+    var errIc = look.querySelector('.fberr svg'); if (errIc) lkEl.querySelector('.fberr').insertBefore(errIc.cloneNode(true), lkEl.querySelector('.fberr span'));
+    var noteIc = look.querySelector('.fbnote svg'); if (noteIc) lkEl.querySelector('.fbnote').insertBefore(noteIc.cloneNode(true), lkEl.querySelector('.fbnote span'));
+    var hd = $('.fbm-card.myq .fbhd'); // 12-20 사용자 "허브 연결 위로": 제목 바로 아래
+    if (hd) hd.parentNode.insertBefore(lkEl, hd.nextSibling); else look.parentNode.insertBefore(lkEl, look);
+    lkEl.querySelector('.mq-lt').addEventListener('click', function () { LK.open = !LK.open; LK.err = ''; linkRender(); if (LK.open) setTimeout(function () { $('#myq-pin').focus(); }, 30); });
+    var pin = $('#myq-pin');
+    pin.addEventListener('input', function () { if (LK.err) { LK.err = ''; } linkRender(); });
+    pin.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); linkJoin(); } });
+    lkEl.querySelector('.mq-go').addEventListener('click', linkJoin);
+    lkEl.querySelector('.mq-mk').addEventListener('click', linkMake);
+    lkEl.querySelector('.mq-mk2').addEventListener('click', linkMake);
+    // 12-20 연결 번호 복사(사용자)
+    lkEl.querySelector('.mq-cp').addEventListener('click', function () {
+      var b = this, t = LK.pin; if (!t) return;
+      var ok = function () { b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { b.textContent = '복사 실패'; });
+    });
+    lkEl.querySelector('.mq-back').addEventListener('click', function () { linkStop(); linkRender(); });
+    var un = lkEl.querySelector('.mq-unl');
+    un.addEventListener('click', function () {
+      if (!un.classList.contains('sure')) { un.classList.add('sure'); un.textContent = '한 번 더 누르면 끊깁니다'; clearTimeout(un.t); un.t = setTimeout(function () { un.classList.remove('sure'); un.textContent = '연결 끊기'; }, 3000); return; }
+      un.classList.remove('sure'); un.textContent = '연결 끊기';
+      grp('leave', { gid: localStorage.getItem(GRP_KEY) || '', codes: tkList().slice(-50).map(function (t) { return t.code; }) }).catch(function () {}).then(function () {
+        try { localStorage.removeItem(GRP_KEY); } catch (e) {}
+        LINKED = false; linkStop(); linkRender(); myqLoad();
+      });
+    });
+  }
+  function linkRender() {
+    linkBuild(); if (!lkEl) return;
+    lkEl.querySelector('.mq-hub-on').hidden = !LINKED;
+    var off = lkEl.querySelector('.mq-hub-off'); off.hidden = LINKED;
+    off.classList.toggle('open', LK.open);
+    lkEl.querySelector('.mq-lt').setAttribute('aria-expanded', LK.open ? 'true' : 'false');
+    lkEl.querySelector('.mq-lp').hidden = !LK.open;
+    var er = lkEl.querySelector('.fberr'); er.hidden = !LK.err; er.querySelector('span').textContent = LK.err;
+    $('#myq-pin').classList.toggle('err', !!LK.err);
+    var go = lkEl.querySelector('.mq-go'); go.classList.toggle('busy', LK.busy); go.disabled = LK.busy || ($('#myq-pin').value || '').replace(/\D/g, '').length !== 6; // 12-20 6자리 넣어야 켜짐(사용자)
+    lkEl.querySelector('.mq-in').hidden = !!LK.pin; lkEl.querySelector('.mq-made').hidden = !LK.pin;
+    if (LK.pin) lkEl.querySelector('.mq-made-n').textContent = LK.pin.slice(0, 3) + ' ' + LK.pin.slice(3);
+  }
+  // 이 기기에서 번호 만들기: 10분, 상대가 입력하면 5초 안에 알아채고 목록을 다시 읽음
+  var lkT = 0, lkPoll = 0;
+  function linkStop() { clearInterval(lkT); clearInterval(lkPoll); LK.pin = ''; }
+  function linkMake() {
+    if (LK.busy) return; LK.busy = true;
+    var mk = lkEl.querySelector('.mq-mk'); mk.disabled = true;
+    (localStorage.getItem(GRP_KEY) ? Promise.resolve() : grpSync()).then(function () { return grp('pin', { gid: localStorage.getItem(GRP_KEY) || '' }); }).then(function (j) {
+      linkStop(); LK.pin = j.pin; LK.err = ''; linkRender();
+      var end = Date.now() + (j.minutes || 10) * 60000, n = lkEl.querySelector('.mq-made-n'), l = lkEl.querySelector('.mq-made-l');
+      function tick() {
+        var s = Math.max(0, Math.round((end - Date.now()) / 1000));
+        l.textContent = s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' 남음' : '시간이 지났습니다. [새 번호]를 눌러 주세요.';
+        n.classList.toggle('old', !s); if (!s) { clearInterval(lkT); clearInterval(lkPoll); }
+      }
+      tick(); lkT = setInterval(tick, 1000);
+      lkPoll = setInterval(function () {
+        if (!MQ.open) { linkStop(); return; }
+        grpSync().then(function (rows) { if (LINKED) { linkStop(); LK.open = false; MQ.rows = rows; MQ.st = 'ok'; mqList(rows); linkRender(); renderMyq(); } }, function () {});
+      }, 5000);
+    }, function (e) { LK.err = (e && /[가-힣]/.test(e.message) && e.message) || '번호를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.'; })
+      .then(function () { LK.busy = false; mk.disabled = false; linkRender(); });
+  }
+  function linkJoin() {
+    if (LK.busy) return;
+    var v = ($('#myq-pin').value || '').replace(/\D/g, '');
+    if (v.length !== 6) { LK.err = '연결 번호 6자리를 입력해 주세요.'; linkRender(); return; }
+    LK.busy = true; LK.err = ''; linkRender();
+    grp('join', { pin: v, gid: localStorage.getItem(GRP_KEY) || '' }).then(function (j) {
+      try { localStorage.setItem(GRP_KEY, j.gid); } catch (e) {}
+      LINKED = true; LK.open = false; $('#myq-pin').value = '';
+      MQ.rows = j.tickets || []; MQ.st = 'ok'; mqList(MQ.rows);
+    }, function (e) { LK.err = (e && /[가-힣]/.test(e.message) && e.message) || '연결하지 못했습니다. 잠시 후 다시 시도해 주세요.'; })
+      .then(function () { LK.busy = false; linkRender(); renderMyq(); });
+  }
+  function myqOpen() {
+    if (FB) { FB = null; fbToken++; dropImgs(); renderFb(); }
+    LK.open = false; LK.err = ''; linkStop();
+    if (S.pf) { S.pf = false; renderPf(); }
+    MQ.open = true; MQ.look = false; MQ.lookErr = false; MQ.last = document.activeElement;
+    var ci = $('#myq-code'); if (ci) ci.value = '';
+    renderMyq();
+    var card = $('.fbm-card.myq'); if (card) { card.scrollTop = 0; setTimeout(function () { card.focus(); }, 30); }
+    myqLoad();
+  }
+  function myqClose() {
+    if (!MQ.open) return; MQ.open = false; renderMyq();
+    if (MQ.last && MQ.last.focus) MQ.last.focus();
+  }
+  function myqLook() {
+    if (MQ.lookBusy) return;
+    var ci = $('#myq-code'), c = ci ? ci.value.toUpperCase().replace(/[^0-9A-Z]/g, '') : '';
+    if (c.length !== 8) { MQ.lookErr = '확인 코드 8자리를 입력해 주세요.'; renderMyq(); return; }
+    c = c.slice(0, 4) + '-' + c.slice(4);
+    MQ.lookBusy = true; MQ.lookErr = false; renderMyq();
+    tkFetch([c]).then(function (rows) {
+      if (!rows.length) { MQ.lookErr = '이 확인 코드로 찾은 문의가 없습니다.'; return; }
+      tkAdd(c, rows[0].no); if (ci) ci.value = ''; MQ.look = false; myqLoad();
+    }, function (e) { MQ.lookErr = (e && /[가-힣]/.test(e.message) && e.message) || '확인하지 못했습니다. 잠시 후 다시 시도해 주세요.'; })
+      .then(function () { MQ.lookBusy = false; renderMyq(); });
+  }
+  (function () {
+    var ci = $('#myq-code'); if (!ci) return;
+    ci.addEventListener('input', function () { if (MQ.lookErr) { MQ.lookErr = false; renderMyq(); } });
+    ci.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); myqLook(); } });
+  })();
+  // 오른쪽 아래 문의 카드의 [내 문의 확인] 새 답변 숫자
+  function mqBadge(n) { setIf('myqHasNew', n > 0); $$('.nbadge').forEach(function (b) { b.textContent = n ? String(n) : ''; b.setAttribute('aria-label', '새 답변 ' + n + '개'); }); }
+  (function () { var src = $(".pf-mark svg"), dst = $(".mq-empty-ic"); if (src && dst) { var s = src.cloneNode(true); s.setAttribute("width", "20"); s.setAttribute("height", "20"); dst.textContent = ""; dst.appendChild(s); } })(); // 12-20 사용자: 빈 화면 아이콘 = 오른쪽 아래 문의 버튼 아이콘
+  mqBadge(0); renderMyq(); // 처음엔 창·상태 칸 모두 숨김(디자인 HTML은 다 보이는 상태)
+  (function () {
+    if (!tkList().length && !localStorage.getItem(GRP_KEY)) return;
+    grpSync().then(function (rows) {
+      var seen = tkSeen(); mqBadge(rows.filter(function (r) { return r.answer && seen[r.code] !== r.answered; }).length);
+    }, function () {});
+  })();
+  // 문의를 보낸 뒤 화면: "문의 #N(으)로 접수되었습니다" + 확인 코드(복사)
+  var copyT = 0;
+  function myqDone() {
+    if (!(FB && FB.t === 'inq' && FB.st === 'done')) return;
+    $$('[data-bind="ticketNo"]').forEach(function (e) { e.textContent = FB.no ? '#' + FB.no : ''; });
+    $$('[data-bind="ticketRo"]').forEach(function (e) { e.textContent = FB.no ? roOf(FB.no) : ''; });
+    codeShow(false);
+    var cd = $('.fbcode'); if (cd) cd.style.display = 'none'; // 12-20 연결 방식으로 통일(사용자) → 완료 화면에 확인 코드 안 보임
+  }
+  // 확인 코드 가리기(12-20, 사용자 "캡처하면 코드가 찍힘"): 평소엔 ••••-••••, [보기]를 누르면 10초 동안만 보임
+  var MASK = '••••-••••', showT = 0, EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>', EYE_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.2 3.1M6.6 6.6A17.3 17.3 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path><path d="M3 3l18 18"></path></svg>';
+  function codeShow(on) {
+    clearTimeout(showT);
+    $$('[data-bind="code"]').forEach(function (e) { e.textContent = on && FB && FB.code ? FB.code : MASK; e.classList.toggle('masked', !on); });
+    $$('.fbshow').forEach(function (b) { b.innerHTML = on ? EYE : EYE_OFF; b.setAttribute('aria-label', on ? '코드 가리기' : '코드 보기'); b.title = on ? '코드 가리기' : '코드 보기'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (on) showT = setTimeout(function () { codeShow(false); }, 10000);
+  }
+  function codeExtras(cd) {
+    if (cd.querySelector('.fbshow')) return;
+    var row = cd.querySelector('.fbcode-row'), cp = cd.querySelector('.fbcopy');
+    var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'fbcopy fbshow'; sb.innerHTML = EYE_OFF; sb.setAttribute('aria-label', '코드 보기'); sb.title = '코드 보기';
+    sb.addEventListener('click', function () { codeShow(sb.getAttribute('aria-pressed') !== 'true'); });
+    if (row) row.insertBefore(sb, cp || null);
+    var w = document.createElement('p'); w.className = 'fbcode-w';
+    w.textContent = '이 코드를 알면 누구나 문의와 답변을 볼 수 있습니다.\n다른 사람에게 보여 주지 마세요.';
+    cd.appendChild(w);
+  }
+  (function () { var st = document.createElement('style'); st.textContent = '.fbcode-v.masked{color:#808080;letter-spacing:.2em}.fbshow{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px}.fbcode-w{margin:0;white-space:pre-line;font-size:12px;line-height:1.5;color:#808080;text-align:center}'; document.head.appendChild(st); })();
+  function myqCopy(b) {
+    var code = FB && FB.code; if (!code) return;
+    navigator.clipboard.writeText(code).then(function () {
+      setCls('myqCopiedCls', 'done'); if (b) b.textContent = '복사됨';
+      clearTimeout(copyT); copyT = setTimeout(function () { setCls('myqCopiedCls', ''); if (b) b.textContent = '복사'; }, 1500);
+    });
+  }
+  var myqActs = {
+    openMyq: myqOpen, myqClose: myqClose, myqRetry: myqLoad, myqLook: myqLook,
+    myqBackdrop: function (b, e) { if (e.target === b) myqClose(); },
+    myqLookTog: function () { MQ.look = !MQ.look; MQ.lookErr = false; renderMyq(); if (MQ.look) setTimeout(function () { var ci = $('#myq-code'); if (ci) ci.focus(); }, 30); },
+    myqCopy: myqCopy,
+    myqToInq: function () { MQ.open = false; renderMyq(); openFb('inq'); },
+    pfInq: function () { S.pf = false; renderPf(); openFb('inq'); }
+  };
 
   var fbActs = {
     openInq: function () { openFb('inq'); }, openRev: function () { openFb('rev'); },
@@ -505,16 +782,16 @@
     $$('[data-sel]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-sel') === S.os ? 'true' : 'false'); });
   }
 
-  // ---------- 오른쪽 아래 포트폴리오 버튼 ----------
+  // ---------- 오른쪽 아래 문의 버튼 (12-20 디자인: 포트폴리오 → 문의 카드, 포트폴리오는 페이지 섹션으로) ----------
   // 12-19 모바일 터치·스크롤 안 됨: .pf 바깥 상자가 숨은 안내 카드 크기만큼(폰에선 화면 아래 절반) 투명하게 덮어 터치를 먹었음
   //   → 상자 자체는 터치를 통과시키고, 버튼·열린 카드만 받음
-  (function () { var st = document.createElement('style'); st.textContent = '.pf{pointer-events:none}.pf-fab{pointer-events:auto}'; document.head.appendChild(st); })();
+  (function () { var st = document.createElement('style'); st.textContent = '.pf{pointer-events:none}.pf-fab{pointer-events:auto}.pf.on .pf-card{pointer-events:auto}'; document.head.appendChild(st); })();
   function renderPf() {
     setCls('pfOpen', S.pf ? 'on' : '');
     var card = $('.pf-card'), go = $('.pf-go'), fab = $('.pf-fab');
     if (card) card.setAttribute('aria-hidden', S.pf ? 'false' : 'true');
-    if (go) go.setAttribute('tabindex', S.pf ? '0' : '-1');
-    if (fab) { fab.setAttribute('aria-expanded', S.pf ? 'true' : 'false'); fab.setAttribute('aria-label', S.pf ? '포트폴리오 안내 닫기' : '포트폴리오 사이트 안내 열기'); }
+    $$('.pf-card button').forEach(function (x) { x.setAttribute('tabindex', S.pf ? '0' : '-1'); });
+    if (fab) { fab.setAttribute('aria-expanded', S.pf ? 'true' : 'false'); fab.setAttribute('aria-label', S.pf ? '문의 카드 닫기' : '문의 카드 열기'); }
   }
   document.addEventListener('pointerdown', function (e) { if (S.pf && !(e.target.closest && e.target.closest('.pf'))) { S.pf = false; renderPf(); } });
 
@@ -529,6 +806,7 @@
     pfToggle: function () { S.pf = !S.pf; renderPf(); }
   };
   Object.keys(fbActs).forEach(function (k) { acts[k] = fbActs[k]; });
+  Object.keys(myqActs).forEach(function (k) { acts[k] = myqActs[k]; });
   Object.keys(rvActs).forEach(function (k) { acts[k] = rvActs[k]; });
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
@@ -536,6 +814,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (MQ.open) { myqClose(); return; }
     if (FB) { closeFb(); return; }
     if (S.pf) { S.pf = false; renderPf(); return; }
     if (S.detail) closeDetail(); else if (S.logOpen) closeNotice();
