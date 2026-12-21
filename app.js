@@ -1043,6 +1043,66 @@
     ]);
     hint.parentNode.insertBefore(box, hint.nextSibling);
   })();
+  // ---------- 후원 (12-21 사용자, 카카오페이 송금코드) ----------
+  // 오른쪽 위 동그라미 버튼 둘(사용자): 공지 = 메가폰(디자인의 NOTICE 버튼을 아이콘으로), 후원 = 하트 → 창. PC는 QR(assets/img/donate-qr.png, tools/donate-qr.py로 만듦), 휴대폰은 송금 화면을 여는 버튼.
+  (function () {
+    var nt = $('.updbtn'); if (!nt) return;
+    var LINK = 'https://qr.kakaopay.com/281006011181092482009209';
+    var st = document.createElement('style');
+    st.textContent = '.hib{display:flex;align-items:center;gap:10px}' +
+      '.hib .hi{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:42px;height:42px;min-width:0;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(10,10,10,0.5);color:#FFFFFF;cursor:pointer;transition:background .2s,border-color .2s,color .2s}' +
+      '.hib .hi:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.45);color:#FFFFFF}.hib .hi.on{background:#2B6EF0;border-color:#2B6EF0;color:#FFFFFF}.hib .hi svg{display:block}' +
+      '.hib .hi::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#1E1E1E;border:1px solid rgba(255,255,255,0.1);color:#E0E0E0;font-family:"Pretendard",sans-serif;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}' +
+      '@media (hover:hover){.hib .hi:hover::after{opacity:1}}.hib .hi:focus-visible::after{opacity:1}' +
+      '@media (max-width:374px){.hib{gap:6px}.hib .hi{width:38px;height:38px}}@media (max-width:339px){.hib{gap:4px;margin-left:-14px}.hib .hi{width:34px;height:34px}.hib .hi svg{width:19px;height:19px}}' +
+      '.hib .hi:focus-visible{outline:2px solid #6FA0FF;outline-offset:3px}' +
+      '.don button:focus-visible,.don a:focus-visible{outline:2px solid #6FA0FF;outline-offset:3px;border-radius:8px}' +
+      '.don{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.72);box-sizing:border-box}' +
+      '.don .dc{position:relative;width:min(440px,100%);max-height:calc(100dvh - 48px);overflow-y:auto;box-sizing:border-box;padding:32px 28px 28px;border-radius:24px;background:#111111;border:1px solid rgba(143,182,255,0.2);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;word-break:keep-all}' +
+      '.don h3{margin:0;font-size:22px;font-weight:900;color:#FFFFFF}.don p{margin:0;text-wrap:balance;font-size:14px;line-height:1.7;color:#A0A0A0}.don p b{color:#FFFFFF;font-weight:700}' +
+      '.don img{display:block;width:220px;height:220px;border-radius:16px;background:#FFFFFF}.don .dn{font-size:13px;color:#808080}' +
+      '.don .dx{position:absolute;right:14px;top:14px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#A0A0A0;font-size:18px;line-height:1;cursor:pointer}.don .dx:hover{background:rgba(255,255,255,0.08);color:#FFFFFF}' +
+      '.don .dgo{display:none;width:100%;box-sizing:border-box;padding:14px;border-radius:14px;background:#FFFFFF;color:#111111;font-size:15px;font-weight:800;text-decoration:none}' +
+      '@media (pointer:coarse) and (max-width:900px){.don .dq{display:none}.don .dgo{display:block}}';
+    document.head.appendChild(st);
+    var SV = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'; // 오른쪽 아래 문의 아이콘(.pf-mark)과 같은 선·둥근 모서리
+    var open = h('button', { type: 'button', class: 'hi', 'aria-haspopup': 'dialog', 'aria-label': '후원하기', 'data-tip': '후원하기' }), box = null, over = '';
+    open.innerHTML = SV + '<path d="M12 20.3C8.2 17.7 3 14.1 3 9.2a4.8 4.8 0 0 1 9-2.3 4.8 4.8 0 0 1 9 2.3c0 4.9-5.2 8.5-9 11.1z"/></svg>';
+    // 12-21 디스코드 서버(사용자). 초대 링크를 새로 만들면 DISCORD만 바꿀 것. 그림 = 디스코드 공식 마크
+    var DISCORD = 'https://discord.gg/j55MfqQt8E';
+    var dc = h('a', { class: 'hi', href: DISCORD, target: '_blank', rel: 'noopener noreferrer', 'aria-label': '디스코드 참여하기 (새 창)', 'data-tip': '디스코드' });
+    dc.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>';
+    nt.innerHTML = SV + '<path d="M6.6 7.8h3.2c2.7 0 5.2-.9 7.2-2.5 1.2-1 3-.2 3 1.4v9.6c0 1.6-1.8 2.4-3 1.4-2-1.6-4.5-2.5-7.2-2.5H6.6a3.7 3.7 0 0 1 0-7.4z"/><path d="M7.4 15.4v2.7a2.1 2.1 0 0 0 4.2 0v-2.7"/></svg>';
+    nt.classList.add('hi'); nt.classList.remove('updbtn'); nt.setAttribute('data-tip', '공지');
+    var grp = h('div', { class: 'hib' }); nt.parentNode.insertBefore(grp, nt); grp.appendChild(dc); grp.appendChild(open); grp.appendChild(nt);
+    function close() {
+      if (!box) return;
+      box.parentNode.removeChild(box); box = null; document.body.style.overflow = over; open.focus();
+    }
+    open.addEventListener('click', function () {
+      if (box) return;
+      var x = h('button', { type: 'button', class: 'dx', 'aria-label': '닫기', text: '✕' });
+      var msg = h('p');
+      msg.innerHTML = 'STUDIO SOLA의 플러그인은 모두 무료입니다.<br><b>후원하지 않으셔도 모든 기능을 똑같이 사용하실 수 있습니다.</b><br>보내 주신 후원은 플러그인을 만드는 데 큰 힘이 됩니다.';
+      box = h('div', { class: 'don', role: 'dialog', 'aria-modal': 'true', 'aria-label': '후원하기' }, [h('div', { class: 'dc' }, [
+        x, h('h3', { text: '후원하기' }), msg,
+        h('img', { class: 'dq', src: 'assets/img/donate-qr.png', width: '220', height: '220', alt: '카카오페이 송금 QR 코드' }),
+        h('p', { class: 'dq', text: '휴대폰 카메라나 카카오톡으로 QR을 찍어 주세요.' }),
+        h('a', { class: 'dgo', href: LINK, target: '_blank', rel: 'noopener noreferrer', text: '카카오페이로 후원하기' }),
+        h('p', { class: 'dn', text: '카카오페이 · 받는 분 홍정희 (STUDIO SOLA)' })
+      ])]);
+      over = document.body.style.overflow; document.body.style.overflow = 'hidden';
+      document.body.appendChild(box); x.focus();
+      x.addEventListener('click', close);
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+        if (e.key !== 'Tab') return;
+        var f = $$('button,a', box).filter(function (n) { return n.offsetParent; }), i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      });
+    });
+  })();
   window.SOLA_TEST_RELEASES = wireDownloads; // 시험용(가짜 Release 목록 넣어 보기)
   wireDownloads(null);
   try {
