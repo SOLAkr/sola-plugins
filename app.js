@@ -156,7 +156,11 @@
       '.nlist.solo .nent.adm{border:0;background:none;padding:8px 0 0;margin:0}' +
       '.nent.adm li.nq{position:relative;padding-left:14px;color:#BDBDBD}' +
       '.nent.adm li.nq::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:3px;border-radius:2px;background:rgba(255,255,255,0.22)}' +
-      '.nent.adm li.nh{font-weight:700;color:#E8E8E8}';
+      '.nent.adm li.nh{font-weight:700;color:#E8E8E8}' +
+      '.nent.adm a.nlk{color:#6FA0FF;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.nent.adm a.nlk:hover{color:#A9C4FF}' +
+      '.nent.adm .nbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}' +
+      '.nent.adm .nbt{display:inline-flex;align-items:center;min-height:38px;box-sizing:border-box;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s}' +
+      '.nent.adm .nbt:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.45)}.nent.adm a.nlk:focus-visible,.nent.adm .nbt:focus-visible{outline:2px solid #6FA0FF;outline-offset:3px}';
     document.head.appendChild(st);
   })();
   // 줄 앞 표시 읽기: \ (뒤 띄어쓰기 상관없음) · "> " · "# " (뒤에 띄어쓰기가 있어야 함 — "#1" 같은 글은 그대로)
@@ -168,6 +172,14 @@
       f.text = f.text.slice(m[0].length);
     }
     return f;
+  }
+  // 12-21 글 속 [글자](주소) → 파란 링크(새 창). https만. 규칙은 site-server/src/links.js와 같음
+  function outLink(text, url, cls) { return h('a', { class: cls, href: url, target: '_blank', rel: 'noopener noreferrer', text: text }); }
+  function linkInto(e, t) {
+    var rx = /\[([^\[\]\n]+)\]\((https:\/\/(?:[^\s()<>\"]|\([^\s()<>\"]*\))+)\)/g, m, at = 0;
+    while ((m = rx.exec(t))) { e.appendChild(document.createTextNode(t.slice(at, m.index))); e.appendChild(outLink(m[1], m[2], 'nlk')); at = m.index + m[0].length; }
+    e.appendChild(document.createTextNode(t.slice(at)));
+    return e;
   }
   function noticeEl(n) {
     var pin = null;
@@ -181,16 +193,18 @@
     ]));
     // 한 줄 = 한 줄(점 없음). 줄 앞 표시(섞어 써도 됨): \ = 점(•) · "> " = 왼쪽 세로줄(인용) · "# " = 굵게
     var ul = h('ul', { style: 'margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 2px !important; font-size: 16px; line-height: 1.5; color: #A0A0A0' },
-      (n.lines || []).map(function (s) {
-        var f = lineMarks(s), a = { text: f.text }, cls = ((f.q ? 'nq ' : '') + (f.b ? 'nh' : '')).trim();
+      (n.rows || n.lines || []).map(function (s) {
+        var f = lineMarks(s), a = {}, cls = ((f.q ? 'nq ' : '') + (f.b ? 'nh' : '')).trim();
         if (cls) a['class'] = cls;
         if (f.dot) a.style = 'list-style: disc; margin-left: 20px';
-        return h('li', a);
+        return linkInto(h('li', a), f.text);
       }));
+    var btns = (n.btns || []).filter(function (b) { return /^https:\/\//.test(b.url); });   // 한 줄 \ (주소) → 글 아래 바로가기 버튼
     var more = h('button', { type: 'button', class: 'nmore', 'data-act': 'openDetail' }); more.innerHTML = '<span>자세히 보기</span>' + MORE_SVG;
     var main = h('div', { style: 'display: flex; flex-direction: column; gap: 10px; min-width: 0' }, [
       h('h3', { style: 'margin: 0; font-size: 22px; font-weight: 900; color: #FFFFFF', text: n.title }),
-      h('div', { class: 'nclip' }, [ul]), more
+      h('div', { class: 'nclip' }, [ul]), more,
+      btns.length ? h('div', { class: 'nbtns' }, btns.map(function (b) { return outLink(b.label + ' ↗', b.url, 'nbt'); })) : null
     ]);
     return h('div', { class: 'pin', 'data-ntab': ntabs(n).join(','), style: 'height: auto; display: flex; flex-direction: column' }, [h('article', { class: 'nent adm' }, [meta, main])]);
   }  // 공지 불러오기: 페이지를 열 때 + 열어 둔 동안 2분마다(창이 보일 때만) + 공지 페이지를 열 때 + 다른 창에 갔다 돌아올 때.
