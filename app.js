@@ -1047,7 +1047,8 @@
   wireDownloads(null);
   try {
     fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=50', { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (Array.isArray(j)) wireDownloads(j); }).catch(function () {});
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (Array.isArray(j)) wireDownloads(j.sort(function (a, b) { return String(b.published_at || '').localeCompare(String(a.published_at || '')); })); })   // GitHub 목록은 날짜순이 아님(태그 이름순) → 공개한 날짜순으로
+      .catch(function () {});
   } catch (e) {}
 
   renderNotice(); renderOs(); renderPf(); renderFb(); renderHero(); onScroll(); loadNotices(); loadReviews();

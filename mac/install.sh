@@ -28,6 +28,7 @@ cat > "$TMP/pick.js" <<'EOF'
 function run(argv) {
   var s = $.NSString.stringWithContentsOfFileEncodingError(argv[0], $.NSUTF8StringEncoding, null).js;
   var r = JSON.parse(s), name = argv[1], pre = argv[2] || "";
+  r.sort(function (a, b) { return String(b.published_at || "") > String(a.published_at || "") ? 1 : -1; });
   for (var i = 0; i < r.length; i++) {
     var x = r[i];
     if (x.draft || x.prerelease) continue;
