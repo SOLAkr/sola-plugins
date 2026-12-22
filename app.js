@@ -329,11 +329,9 @@
     p.textContent = '';
     p.appendChild(h('b', { text: avg.toFixed(1) })); p.appendChild(starLine(avg)); p.appendChild(h('span', { text: '별점 ' + rated.length + '개 평균' }));
   }
-  // 다운로드 제목 아래: 누적 다운로드 N회 (GitHub Release 파일들의 받은 횟수 합)
-  function dlTotal(rels) {
-    var head = $('.rv-dl'); if (!head || !Array.isArray(rels)) return;
-    var n = 0;
-    rels.forEach(function (r) { if (r.draft || r.prerelease) return; (r.assets || []).forEach(function (a) { if (/\.zip$/i.test(a.name || '')) n += a.download_count || 0; }); });
+  // 다운로드 제목 아래: 누적 다운로드 N회 (12-22 사용자: 업데이트·우리 시험은 빼고 사이트 버튼으로 받은 것만, 서버가 셈. 100회 전에는 서버가 null → 안 보임)
+  function dlTotal(n) {
+    var head = $('.rv-dl'); if (!head) return;
     var p = $('.dltotal', head);
     if (!n) { if (p) p.parentNode.removeChild(p); return; }
     if (!p) { p = h('p', { class: 'dltotal' }); head.appendChild(p); }
@@ -983,7 +981,6 @@
   function plugOf(box) { var h = box && $('h3', box); return h ? h.textContent.replace(/\s+/g, '') : ''; }
   function wireDownloads(rels) {
     var L = { win: latest(rels, 'win'), mac: latest(rels, 'mac') };
-    dlTotal(rels);
     // 다운로드 줄: 버튼 주소 + 버전 글자 (어느 탭 안의 줄인지로 운영체제를 정함)
     $$('.dlrow').forEach(function (row) {
       var os = row.closest('[data-if="osMac"]') ? 'mac' : 'win';
@@ -1043,6 +1040,7 @@
     });
     cp.addEventListener('click', function () {
       var t = code.textContent, done = function () { cp.textContent = '복사됨'; setTimeout(function () { cp.textContent = '복사'; }, 1600); };
+      countDl('mac-' + cur.toLowerCase());   // 12-22 맥은 이 줄로 받으므로 복사 = 받기로 셈
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { selectCode(); });
       else selectCode();
     });
@@ -1117,12 +1115,62 @@
       });
     });
   })();
+  // ---------- 다운로드 수 세기 (12-22 사용자) ----------
+  // 버튼을 누르면 서버에 제품 이름만 보내 +1. 같은 브라우저는 제품마다 한 번(다시 받기·업데이트는 안 셈), 보낸 표시는 이 브라우저 localStorage solaDl에만.
+  // 우리 브라우저 빼기: 주소 끝 #dl-off (다시 넣기 #dl-on) — 관리자 화면 다운로드 탭의 버튼이 엶
+  var DL_KEY = { 'SOHub': 'hub', '통합폴더': 'all', 'SOfit': 'sofit', 'SOkey': 'sokey' };
+  function countDl(key, from) {   // from 'dc-' = 디스코드 /다운로드에서 옴(따로 적되 합계에 포함)
+    try {
+      if (localStorage.getItem('solaDlOff')) return;
+      var got = JSON.parse(localStorage.getItem('solaDl') || '{}') || {}; if (got[key]) return;
+      got[key] = 1; localStorage.setItem('solaDl', JSON.stringify(got));
+      fetch(API + '/api/download', { method: 'POST', keepalive: true, body: JSON.stringify({ key: (from || '') + key }) }).then(function (r) { if (!r.ok) throw 0; })
+        .catch(function () { try { var g = JSON.parse(localStorage.getItem('solaDl') || '{}') || {}; delete g[key]; localStorage.setItem('solaDl', JSON.stringify(g)); } catch (e) {} });   // 못 셌으면 다음에 다시
+    } catch (e) {}
+  }
+  function onDl(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest('.dlrow a.btn'); if (!a || a.href.indexOf(RELEASES + '/download/') !== 0) return;
+    var row = a.closest('.dlrow'), k = DL_KEY[plugOf(row)]; if (k) countDl((row.closest('[data-if="osMac"]') ? 'mac-' : 'win-') + k);
+  }
+  document.addEventListener('click', onDl); document.addEventListener('auxclick', onDl);
+  try { fetch(API + '/api/downloads').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) dlTotal(j.total); }).catch(function () {}); } catch (e) {}
+  (function () {
+    var m = /^#dl-(off|on)$/.exec(location.hash); if (!m) return;
+    var ok = true; try { if (m[1] === 'off') localStorage.setItem('solaDlOff', '1'); else localStorage.removeItem('solaDlOff'); } catch (e) { ok = false; }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    pill(!ok ? '이 브라우저에는 저장할 수 없습니다' : m[1] === 'off' ? '이 브라우저는 다운로드 수에서 제외됩니다' : '이 브라우저도 다운로드 수에 포함됩니다');
+  })();
+  function pill(text) {
+    var t = h('div', { role: 'status', style: 'position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:9999;box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:22px;background:#1E1E1E;border:1px solid rgba(255,255,255,0.14);box-shadow:0 8px 24px rgba(0,0,0,0.5);font-size:14px;font-weight:700;line-height:1.5;color:#FFFFFF;text-align:center;word-break:keep-all', text: text });
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 7000);
+  }
+  // 디스코드 /다운로드 버튼 = 사이트/?dl=win-sofit&from=dc#download → 그 줄의 다운로드를 바로 시작하고 셈(디스코드는 링크 버튼을 누른 걸 봇에 안 알려 줘서 사이트를 거침)
+  var AUTO = null;
+  try {
+    var ap = new URLSearchParams(location.search), am = /^(win|mac)-(hub|sofit|sokey)$/.exec(ap.get('dl') || '');
+    if (am) {
+      AUTO = { os: am[1], k: am[2], from: ap.get('from') === 'dc' ? 'dc-' : '' };
+      ap.delete('dl'); ap.delete('from'); var rest = ap.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + '#download');   // 새로 고침해도 다시 받지 않게
+      S.os = AUTO.os; renderOs();
+    }
+  } catch (e) {}
+  function autoDl() {
+    if (!AUTO) return; var A = AUTO; AUTO = null;
+    var row = $$('.dlrow').filter(function (r) { return !!r.closest('[data-if="osMac"]') === (A.os === 'mac') && DL_KEY[plugOf(r)] === A.k; })[0], a = row && $('a.btn', row);
+    var sec = $('#download'); if (sec) sec.scrollIntoView();
+    if (!a || a.href.indexOf(RELEASES + '/download/') !== 0) { pill('최신 파일을 불러오지 못했습니다. [다운로드] 버튼을 눌러 주세요.'); return; }
+    if (A.from) countDl(A.os + '-' + A.k, A.from);   // 먼저 세 두면 아래 click은 같은 제품이라 두 번 안 셈
+    pill($('h3', row).textContent.trim() + ' 다운로드를 시작합니다. 시작되지 않으면 [다운로드] 버튼을 눌러 주세요.');
+    a.click();
+  }
   window.SOLA_TEST_RELEASES = wireDownloads; // 시험용(가짜 Release 목록 넣어 보기)
   wireDownloads(null);
   try {
     fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=50', { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (Array.isArray(j)) wireDownloads(j.sort(function (a, b) { return String(b.published_at || '').localeCompare(String(a.published_at || '')); })); })   // GitHub 목록은 날짜순이 아님(태그 이름순) → 공개한 날짜순으로
-      .catch(function () {});
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (Array.isArray(j)) wireDownloads(j.sort(function (a, b) { return String(b.published_at || '').localeCompare(String(a.published_at || '')); })); autoDl(); })   // GitHub 목록은 날짜순이 아님(태그 이름순) → 공개한 날짜순으로
+      .catch(autoDl);
   } catch (e) {}
 
   renderNotice(); renderOs(); renderPf(); renderFb(); renderHero(); onScroll(); loadNotices(); loadReviews();
